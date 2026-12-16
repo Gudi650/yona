@@ -29,31 +29,37 @@ export const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
+// The five programs. href is the page for that one program (built later).
 export const focusAreas = [
   {
     number: "01",
     title: "Digital Education & Skills",
     text: "Digital literacy and technology-based learning for youth.",
+    href: "/programs/digital-education",
   },
   {
     number: "02",
     title: "Entrepreneurship & Innovation",
     text: "Practical skills for online and local economic opportunities.",
+    href: "/programs/entrepreneurship",
   },
   {
     number: "03",
     title: "Leadership & Capacity Building",
     text: "Programs that grow responsible, impactful future leaders.",
+    href: "/programs/leadership",
   },
   {
     number: "04",
     title: "Community Development & Social Impact",
     text: "Supporting underserved communities through hands-on projects.",
+    href: "/programs/community",
   },
   {
     number: "05",
     title: "Environmental Awareness & Sustainability",
     text: "Youth action for conservation and a healthier planet.",
+    href: "/programs/environment",
   },
 ];
 
