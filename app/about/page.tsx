@@ -12,6 +12,13 @@ export const metadata: Metadata = {
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
+const gaps = [
+  "Digital education",
+  "Skills training",
+  "Entrepreneurship",
+  "Mentorship",
+];
+
 export default function AboutPage() {
   return (
     <main>
@@ -66,14 +73,28 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className={sectionTitle}>The challenge</h2>
-          <p className="mt-6 max-w-2xl leading-7 text-secondary">
-            Many Tanzanian youth, especially in rural and underserved areas,
-            lack quality digital education, skills training, entrepreneurship
-            opportunities and mentorship. This leads to high unemployment and
-            underemployment.
-          </p>
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-6 py-20 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <h2 className={sectionTitle}>The challenge</h2>
+            <p className="mt-6 max-w-sm leading-7 text-secondary">
+              Many young people in rural and underserved areas are left out.
+            </p>
+          </div>
+          <div>
+            <ul>
+              {gaps.map((gap) => (
+                <li
+                  key={gap}
+                  className="border-t border-line py-4 font-heading text-xl text-heading"
+                >
+                  {gap}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 leading-7 text-secondary">
+              This leads to high unemployment and underemployment.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -118,6 +139,11 @@ export default function AboutPage() {
               <li key={person.name} className="border-t border-line pt-6">
                 <p className="font-heading text-xl text-heading">{person.name}</p>
                 <p className="mt-2 text-sm text-label">{person.role}</p>
+                <img
+                  src={person.photo}
+                  alt={person.name}
+                  className="mt-4 h-56 w-full rounded-2xl object-cover"
+                />
               </li>
             ))}
           </ul>

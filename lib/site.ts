@@ -97,12 +97,32 @@ export const workPoints = [
   "Creativity, self-reliance, and a contribution to national development.",
 ];
 
-// Sample names from the design. Replace these with the real team later.
+// Sample names from the design. Swap the photo link when you have a real picture.
 export const team = [
-  { name: "Amina Juma", role: "Executive Director" },
-  { name: "Joseph Mwita", role: "Programs Lead" },
-  { name: "Neema Charles", role: "Community Coordinator" },
-  { name: "Daniel Kato", role: "Training Lead" },
+  {
+    name: "Amina Juma",
+    role: "Executive Director",
+    photo:
+      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Joseph Mwita",
+    role: "Programs Lead",
+    photo:
+      "https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Neema Charles",
+    role: "Community Coordinator",
+    photo:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Daniel Kato",
+    role: "Training Lead",
+    photo:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+  },
 ];
 
 // Footer columns. "Explore" reuses the same links as the top menu.
