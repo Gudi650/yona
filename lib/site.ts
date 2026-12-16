@@ -63,6 +63,20 @@ export const focusAreas = [
   },
 ];
 
+// Copy for the Digital Education program page. The other four pages come later.
+export const digitalProgram = {
+  label: "Focus area 01",
+  title: "Digital Education & Skills",
+  text: "Digital literacy and technology-based learning for youth.",
+  supports: [
+    "Promote digital literacy.",
+    "Bridge the digital divide with learning resources, mentorship, and tools.",
+    "Practical learning, applied with mentorship and community work.",
+  ],
+  who: "Young people in Tanzania, especially in rural and underserved areas.",
+  how: "Training, mentorship, and practical learning, together with community partners.",
+};
+
 export const stats = [
   { number: "1,240", label: "youth trained" },
   { number: "18", label: "communities reached" },
