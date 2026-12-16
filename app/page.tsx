@@ -101,50 +101,45 @@ function WhoWeAre() {
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-6xl px-6 py-20">
-        <h2 className={sectionTitle}>Who we are</h2>
-        <p className="mt-6 max-w-md leading-7 text-secondary">
-          YONA Foundation is a youth-centered non-profit organization shaping a
-          generation of innovative and responsible changemakers.
-        </p>
-
-        <div className="mt-14 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-label">
-              OUR VISION
+            <h2 className={sectionTitle}>Who we are</h2>
+            <p className="mt-6 max-w-md leading-7 text-secondary">
+              YONA Foundation is a youth-centered non-profit organization shaping
+              a generation of innovative and responsible changemakers.
             </p>
-            <p className="mt-4 max-w-md text-xl leading-snug text-heading">
-              A society where empowered youth drive change through learning,
-              community action, and care for the environment.
-            </p>
+            
           </div>
-          <img
-            src="/images/classroom.jpg"
-            alt="Young people in a training session"
-            className="h-64 w-full rounded-2xl object-cover"
-          />
-          <img
-            src="/images/hero-c.jpg"
-            alt="A group of young people smiling together"
-            className="h-64 w-full rounded-2xl object-cover object-[center_72%]"
-          />
-          <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-label">
-              OUR MISSION
-            </p>
-            <p className="mt-4 max-w-md text-xl leading-snug text-heading">
-              To nurture a generation of informed, innovative, and responsible
-              youth who drive change in education, communities, and the
-              environment.
-            </p>
+
+          <div className="grid gap-8">
+            <div className="border-t border-line pt-6">
+              <p className="text-xs font-semibold tracking-[0.14em] text-label">
+                OUR VISION
+              </p>
+              <p className="mt-4 text-xl leading-snug text-heading">
+                A society where empowered youth drive change through learning,
+                community action, and care for the environment.
+              </p>
+            </div>
+            <div className="border-t border-line pt-6">
+              <p className="text-xs font-semibold tracking-[0.14em] text-label">
+                OUR MISSION
+              </p>
+              <p className="mt-4 text-xl leading-snug text-heading">
+                To nurture a generation of informed, innovative, and responsible
+                youth who drive change in education, communities, and the
+                environment.
+              </p>
+            </div>
           </div>
         </div>
 
-        <Link
-          href="/about"
-          className="mt-8 inline-block text-sm font-semibold text-heading hover:underline"
-        >
-          About YONA
-        </Link>
+        {/* Swap this link later when you have your own photo. 
+          src="/images/classroom.jpg"
+          alt="Young people in a training session"
+          className="mt-14 h-80 w-full rounded-2xl object-cover"
+        />
+        */}
       </div>
     </section>
   );
