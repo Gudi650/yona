@@ -217,19 +217,16 @@ function Impact() {
 function GetInvolved() {
   return (
     <section className="bg-soft">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-6 py-20 lg:grid-cols-[0.7fr_1.3fr]">
         <h2 className={sectionTitle}>Get involved</h2>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul className="grid gap-8 sm:grid-cols-3">
           {waysToHelp.map((way) => (
-            <li
-              key={way.title}
-              className="flex flex-col rounded-3xl bg-white p-8 shadow-[0_10px_30px_rgba(11,79,79,0.05)]"
-            >
-              <h3 className="font-heading text-2xl font-medium text-heading">
+            <li key={way.title} className="flex flex-col border-t border-line pt-6">
+              <h3 className="font-heading text-xl font-medium text-heading">
                 {way.title}
               </h3>
-              <p className="mt-3 flex-1 leading-7 text-secondary">{way.text}</p>
-              <div className="mt-8">
+              <p className="mt-3 text-sm leading-6 text-secondary">{way.text}</p>
+              <div className="mt-auto pt-5">
                 <Button href={way.href}>{way.button}</Button>
               </div>
             </li>
