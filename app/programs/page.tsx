@@ -40,7 +40,7 @@ export default function ProgramsPage() {
             {focusAreas.map((area) => (
               <li
                 key={area.number}
-                className="group flex flex-wrap items-start justify-between gap-4 border-t border-line py-6 transition-transform duration-200 hover:translate-x-2"
+                className="group flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 transition-transform duration-200 hover:translate-x-2"
               >
                 <div className="flex gap-5">
                   <p className="pt-1 font-heading text-sm font-semibold text-label">
@@ -55,21 +55,25 @@ export default function ProgramsPage() {
                     </p>
                   </div>
                 </div>
-                <Link
-                  href={area.href}
-                  className="text-sm font-medium text-primary hover:text-heading"
-                >
+                <Button href={area.href} kind="outline">
                   View program
-                </Link>
+                </Button>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
 
-          <div className="mt-16 border-t border-line pt-10">
-            <h2 className={sectionTitle}>Ready to take part?</h2>
-            <div className="mt-8">
-              <Button href="/register">Register</Button>
-            </div>
+      {/* Teal band, same as the design. */}
+      <section className="bg-band">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="font-heading text-4xl font-medium tracking-tight text-ink">
+            Ready to take part?
+          </h2>
+          <div className="mt-8">
+            <Button href="/register" kind="light">
+              Register
+            </Button>
           </div>
         </div>
       </section>
