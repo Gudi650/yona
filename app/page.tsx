@@ -152,24 +152,40 @@ function WhoWeAre() {
 
 function WhatWeDo() {
   return (
-    <section className="bg-band text-ink">
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className={sectionTitle}>What we do</h2>
-        <p className="mt-4 max-w-2xl text-ink">
-          Five focus areas, one goal: practical skills and real opportunities
-          for Tanzanian youth.
-        </p>
+    <section className="bg-soft">
+      <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-6 py-20 lg:grid-cols-[36rem_1fr] lg:grid-rows-[auto_1fr]">
+        <div>
+          <h2 className={sectionTitle}>What we do</h2>
+          {/* This line sets the photo width, so the photo ends at the word "real". */}
+          <p className="mt-4 leading-7 text-secondary lg:w-fit">
+            <span className="lg:block">
+              Five focus areas, one goal: practical skills and real
+            </span>{" "}
+            opportunities for Tanzanian youth.
+          </p>
+        </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <img
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80"
+          alt="Young people working together around a laptop"
+          className=" h-72 w-full rounded-2xl object-cover lg:col-start-1 lg:row-start-2 lg:h-full lg:w-0 lg:min-w-full"
+        />
+
+        <ul className="border-t border-line lg:col-start-2 lg:row-start-2">
           {focusAreas.map((area) => (
-            <li key={area.number} className="rounded-2xl bg-white p-5">
-              <p className="font-heading text-2xl font-medium text-primary">
+            <li
+              key={area.number}
+              className="group flex gap-5 border-b border-line py-6 transition-transform duration-200 hover:translate-x-2"
+            >
+              <p className="pt-1 font-heading text-sm font-semibold text-label">
                 {area.number}
               </p>
-              <h3 className="mt-6 text-sm font-semibold leading-snug text-heading">
-                {area.title}
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-secondary">{area.text}</p>
+              <div>
+                <h3 className="font-heading text-xl font-medium text-heading transition-colors group-hover:text-primary">
+                  {area.title}
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-secondary">{area.text}</p>
+              </div>
             </li>
           ))}
         </ul>
