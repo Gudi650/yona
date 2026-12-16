@@ -1,69 +1,226 @@
-import Image from "next/image";
+import Link from "next/link";
+import { focusAreas, stats, waysToHelp } from "@/lib/site";
+import { Button } from "@/components/Button";
 
-export default function Home() {
+// Shared look for the big section titles.
+const sectionTitle =
+  "font-heading text-4xl font-medium tracking-tight text-heading";
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <Hero />
+      <WhoWeAre />
+      <WhatWeDo />
+      <Impact />
+      <GetInvolved />
+    </main>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="bg-soft">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-20">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.14em] text-label">
+            YOUTH-CENTERED · NON-PROFIT · TANZANIA
           </p>
+          {/* Each line is its own row on a wide screen, same as the design. */}
+          <h1 className="mt-5 font-heading text-4xl font-medium leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.25rem]">
+            <span className="lg:block">Nurturing a</span>{" "}
+            <span className="lg:block">generation of</span>{" "}
+            <span className="lg:block">informed, innovative</span>{" "}
+            <span className="lg:block">and responsible</span>{" "}
+            <span className="lg:block">youth.</span>
+          </h1>
+          <p className="mt-6 max-w-md text-base leading-7 text-secondary">
+            We empower young people through transformative learning,
+            entrepreneurship, leadership development, and hands-on community and
+            environmental projects.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/register">Join our programs</Button>
+            <Button href="/volunteer" kind="outline">
+              Become a volunteer
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+
+        {/* Three tilted photos, matching the design. Hidden details are just decoration. */}
+        <div className="relative mx-auto h-[460px] w-full max-w-[540px]">
+          <span className="absolute left-6 top-2 h-3.5 w-3.5 rounded-full bg-accent" />
+          <span className="absolute right-4 top-16 h-2.5 w-2.5 rounded-full bg-band" />
+
+          <PhotoFrame className="left-0 top-16 w-40 -rotate-[16deg]">
+            <img
+              src="/images/hero-a.jpg"
+              alt="A young woman learning on a laptop"
+              className="h-72 w-full object-cover object-[center_30%]"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </PhotoFrame>
+
+          <PhotoFrame className="left-[132px] top-0 z-10 w-44 rotate-[8deg]">
+            <img
+              src="/images/hero-c.jpg"
+              alt="Five young people sitting together outdoors"
+              className="h-[340px] w-full object-cover object-[center_30%]"
+            />
+          </PhotoFrame>
+
+          <PhotoFrame className="right-2 top-12 w-40 rotate-[14deg]">
+            <img
+              src="/images/hero-b.jpg"
+              alt="Hands holding soil and a small green plant"
+              className="h-72 w-full object-cover"
+            />
+          </PhotoFrame>
         </div>
-      </main>
+      </div>
+    </section>
+  );
+}
+
+function PhotoFrame({
+  className,
+  children,
+}: {
+  className: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`absolute overflow-hidden rounded-[22px] border-[5px] border-white shadow-lg ${className}`}
+    >
+      {children}
     </div>
+  );
+}
+
+function WhoWeAre() {
+  return (
+    <section className="bg-white">
+      <div className="mx-auto max-w-6xl px-6 py-20">
+        <h2 className={sectionTitle}>Who we are</h2>
+        <p className="mt-6 max-w-md leading-7 text-secondary">
+          YONA Foundation is a youth-centered non-profit organization shaping a
+          generation of innovative and responsible changemakers.
+        </p>
+
+        <div className="mt-14 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-label">
+              OUR VISION
+            </p>
+            <p className="mt-4 max-w-md text-xl leading-snug text-heading">
+              A society where empowered youth drive change through learning,
+              community action, and care for the environment.
+            </p>
+          </div>
+          <img
+            src="/images/classroom.jpg"
+            alt="Young people in a training session"
+            className="h-64 w-full rounded-2xl object-cover"
+          />
+          <img
+            src="/images/hero-c.jpg"
+            alt="A group of young people smiling together"
+            className="h-64 w-full rounded-2xl object-cover object-[center_72%]"
+          />
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-label">
+              OUR MISSION
+            </p>
+            <p className="mt-4 max-w-md text-xl leading-snug text-heading">
+              To nurture a generation of informed, innovative, and responsible
+              youth who drive change in education, communities, and the
+              environment.
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href="/about"
+          className="mt-8 inline-block text-sm font-semibold text-heading hover:underline"
+        >
+          About YONA
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function WhatWeDo() {
+  return (
+    <section className="bg-band text-ink">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className={sectionTitle}>What we do</h2>
+        <p className="mt-4 max-w-2xl text-ink">
+          Five focus areas, one goal: practical skills and real opportunities
+          for Tanzanian youth.
+        </p>
+
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {focusAreas.map((area) => (
+            <li key={area.number} className="rounded-2xl bg-white p-5">
+              <p className="font-heading text-2xl font-medium text-primary">
+                {area.number}
+              </p>
+              <h3 className="mt-6 text-sm font-semibold leading-snug text-heading">
+                {area.title}
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-secondary">{area.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Impact() {
+  return (
+    <section className="bg-white">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className={sectionTitle}>Our impact</h2>
+        <ul className="mt-8 grid grid-cols-2 overflow-hidden rounded-2xl bg-band md:grid-cols-4">
+          {stats.map((stat) => (
+            <li
+              key={stat.label}
+              className="px-4 py-10 text-center text-ink md:border-l md:border-ink/20 md:first:border-l-0"
+            >
+              <p className="font-heading text-5xl font-medium">{stat.number}</p>
+              <p className="mt-2 text-sm">{stat.label}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function GetInvolved() {
+  return (
+    <section className="bg-soft">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className={sectionTitle}>Get involved</h2>
+        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          {waysToHelp.map((way) => (
+            <li
+              key={way.title}
+              className="flex flex-col rounded-3xl bg-white p-8 shadow-[0_10px_30px_rgba(11,79,79,0.05)]"
+            >
+              <h3 className="font-heading text-2xl font-medium text-heading">
+                {way.title}
+              </h3>
+              <p className="mt-3 flex-1 leading-7 text-secondary">{way.text}</p>
+              <div className="mt-8">
+                <Button href={way.href}>{way.button}</Button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
