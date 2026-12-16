@@ -85,6 +85,26 @@ export const waysToHelp = [
   },
 ];
 
+// Eight things the About page lists under "What we work on".
+export const workPoints = [
+  "Promote digital literacy.",
+  "Practical skills in entrepreneurship, innovation, and online opportunities.",
+  "Leadership development.",
+  "Support underserved communities in education, social needs, and the environment.",
+  "Bridge the digital divide with learning resources, mentorship, and tools.",
+  "Youth participation in community development and conservation.",
+  "Strategic partnerships: local, national, and global.",
+  "Creativity, self-reliance, and a contribution to national development.",
+];
+
+// Sample names from the design. Replace these with the real team later.
+export const team = [
+  { name: "Amina Juma", role: "Executive Director" },
+  { name: "Joseph Mwita", role: "Programs Lead" },
+  { name: "Neema Charles", role: "Community Coordinator" },
+  { name: "Daniel Kato", role: "Training Lead" },
+];
+
 // Footer columns. "Explore" reuses the same links as the top menu.
 export const takePartLinks = [
   { label: "Donate", href: "/donate" },
