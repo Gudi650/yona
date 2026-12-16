@@ -180,16 +180,20 @@ function WhatWeDo() {
 
 function Impact() {
   return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+    <section className="bg-white pt-16">
+      <div className="mx-auto max-w-6xl px-6">
         <h2 className={sectionTitle}>Our impact</h2>
-        <ul className="mt-8 grid grid-cols-2 overflow-hidden rounded-2xl bg-band md:grid-cols-4">
-          {stats.map((stat) => (
-            <li
-              key={stat.label}
-              className="px-4 py-10 text-center text-ink md:border-l md:border-ink/20 md:first:border-l-0"
-            >
-              <p className="font-heading text-5xl font-medium">{stat.number}</p>
+      </div>
+
+      {/* Teal bar stays full width. Numbers sit in the same side margin as the rest of the page. */}
+      <div className="mt-12 bg-soft">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 px-6 text-ink md:grid-cols-4">
+          {stats.map((stat, index) => (
+            <li key={stat.label} className="relative px-3 py-14 text-center md:py-16">
+              {index > 0 ? (
+                <span className="absolute top-1/2 left-0 hidden h-16 w-px -translate-y-1/2 bg-ink md:block" />
+              ) : null}
+              <p className="font-heading text-4xl font-bold md:text-6xl">{stat.number}</p>
               <p className="mt-2 text-sm">{stat.label}</p>
             </li>
           ))}
