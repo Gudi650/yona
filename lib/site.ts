@@ -107,6 +107,75 @@ export const stats = [
   { number: "14", label: "partners" },
 ];
 
+// Stories on the Impact page. The story pages themselves come later.
+export const stories = [
+  {
+    slug: "saturday-at-the-laptop",
+    date: "12 Mar 2026",
+    title: "Saturday at the laptop",
+    text: "Students wrote a CV and sent a first email.",
+    photo:
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    slug: "market-day-for-founders",
+    date: "02 Feb 2026",
+    title: "Market day for founders",
+    text: "Twelve young makers sold what they had made.",
+    photo:
+      "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    slug: "a-school-garden-day",
+    date: "18 Jan 2026",
+    title: "A school garden day",
+    text: "Youth planted shade trees and set a watering rota.",
+    photo:
+      "https://images.unsplash.com/photo-1466692476866-aef0d4d80a3d?auto=format&fit=crop&w=900&q=80",
+  },
+];
+
+// Six photos under Gallery. Swap the link when you have your own picture.
+export const gallery = [
+  {
+    label: "Digital lab",
+    photo:
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    label: "Training room",
+    photo:
+      "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    label: "Youth circle",
+    photo:
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    label: "Group work",
+    photo:
+      "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    label: "Market day",
+    photo:
+      "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    label: "New trees",
+    photo:
+      "https://images.unsplash.com/photo-1466692476866-aef0d4d80a3d?auto=format&fit=crop&w=700&q=80",
+  },
+];
+
+// Report rows. Download does nothing until the files are ready.
+export const reports = [
+  { name: "Annual report", year: "2025" },
+  { name: "Digital skills brief", year: "2025" },
+  { name: "Community projects update", year: "2026" },
+];
+
 export const waysToHelp = [
   {
     title: "Donate",
