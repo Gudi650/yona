@@ -29,53 +29,76 @@ export const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-// The five programs. href is the page for that one program (built later).
-export const focusAreas = [
+// Every program page reads from this list.
+// To add a program, add one block here. slug becomes the URL: /programs/slug
+export const programs = [
   {
+    slug: "digital-education",
     number: "01",
     title: "Digital Education & Skills",
+    lines: ["Digital Education", "& Skills"],
     text: "Digital literacy and technology-based learning for youth.",
-    href: "/programs/digital-education",
+    supports: [
+      "Promote digital literacy.",
+      "Bridge the digital divide with learning resources, mentorship, and tools.",
+      "Practical learning, applied with mentorship and community work.",
+    ],
+    who: "Young people in Tanzania, especially in rural and underserved areas.",
+    how: "Training, mentorship, and practical learning, together with community partners.",
   },
   {
+    slug: "entrepreneurship",
     number: "02",
     title: "Entrepreneurship & Innovation",
+    lines: ["Entrepreneurship", "& Innovation"],
     text: "Practical skills for online and local economic opportunities.",
-    href: "/programs/entrepreneurship",
+    supports: ["Practical skills for online and local economic opportunities."],
+    who: "Young people in Tanzania, especially in rural and underserved areas.",
+    how: "Training, mentorship, and practical learning, together with community partners.",
   },
   {
+    slug: "leadership",
     number: "03",
     title: "Leadership & Capacity Building",
+    lines: ["Leadership &", "Capacity Building"],
     text: "Programs that grow responsible, impactful future leaders.",
-    href: "/programs/leadership",
+    supports: ["Programs that grow responsible, impactful future leaders."],
+    who: "Young people in Tanzania, especially in rural and underserved areas.",
+    how: "Training, mentorship, and practical learning, together with community partners.",
   },
   {
+    slug: "community",
     number: "04",
     title: "Community Development & Social Impact",
+    lines: ["Community Development", "& Social Impact"],
     text: "Supporting underserved communities through hands-on projects.",
-    href: "/programs/community",
+    supports: ["Supporting underserved communities through hands-on projects."],
+    who: "Young people in Tanzania, especially in rural and underserved areas.",
+    how: "Training, mentorship, and practical learning, together with community partners.",
   },
   {
+    slug: "environment",
     number: "05",
     title: "Environmental Awareness & Sustainability",
+    lines: ["Environmental Awareness", "& Sustainability"],
     text: "Youth action for conservation and a healthier planet.",
-    href: "/programs/environment",
+    supports: ["Youth action for conservation and a healthier planet."],
+    who: "Young people in Tanzania, especially in rural and underserved areas.",
+    how: "Training, mentorship, and practical learning, together with community partners.",
   },
 ];
 
-// Copy for the Digital Education program page. The other four pages come later.
-export const digitalProgram = {
-  label: "Focus area 01",
-  title: "Digital Education & Skills",
-  text: "Digital literacy and technology-based learning for youth.",
-  supports: [
-    "Promote digital literacy.",
-    "Bridge the digital divide with learning resources, mentorship, and tools.",
-    "Practical learning, applied with mentorship and community work.",
-  ],
-  who: "Young people in Tanzania, especially in rural and underserved areas.",
-  how: "Training, mentorship, and practical learning, together with community partners.",
-};
+// The short list used on the homepage and the programs page.
+export const focusAreas = programs.map((program) => ({
+  number: program.number,
+  title: program.title,
+  text: program.text,
+  href: `/programs/${program.slug}`,
+}));
+
+export function getProgram(slug: string) {
+  return programs.find((program) => program.slug === slug);
+}
 
 export const stats = [
   { number: "1,240", label: "youth trained" },

@@ -1,15 +1,46 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
-import { digitalProgram, focusAreas } from "@/lib/site";
+import { getProgram, programs } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Digital Education & Skills | YONA Foundation",
-  description: digitalProgram.text,
+type ProgramPageProps = {
+  params: Promise<{ slug: string }>;
 };
 
-export default function DigitalEducationPage() {
-  const others = focusAreas.filter((area) => area.number !== "01");
+// This page needs the program name from the URL before it can render.
+export const instant = false;
+
+// Builds one page per program in lib/site.ts.
+export function generateStaticParams() {
+  return programs.map((program) => ({ slug: program.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProgramPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const program = getProgram(slug);
+
+  if (!program) {
+    return { title: "Program | YONA Foundation" };
+  }
+
+  return {
+    title: `${program.title} | YONA Foundation`,
+    description: program.text,
+  };
+}
+
+export default async function ProgramPage({ params }: ProgramPageProps) {
+  const { slug } = await params;
+  const program = getProgram(slug);
+
+  if (!program) {
+    notFound();
+  }
+
+  const others = programs.filter((item) => item.slug !== program.slug);
 
   return (
     <main>
@@ -25,20 +56,23 @@ export default function DigitalEducationPage() {
               Programs
             </Link>
             <span className="px-2">/</span>
-            {digitalProgram.title}
+            {program.title}
           </p>
 
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1.15fr_0.75fr]">
             <div>
               <p className="text-xs font-semibold tracking-[0.14em] text-label uppercase">
-                {digitalProgram.label}
+                Focus area {program.number}
               </p>
               <h1 className="mt-3 font-heading text-5xl font-medium leading-tight tracking-tight text-heading">
-                Digital Education
-                <br />& Skills
+                {program.lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </h1>
               <p className="mt-5 max-w-md text-lg leading-8 text-secondary">
-                {digitalProgram.text}
+                {program.text}
               </p>
             </div>
             <img
@@ -57,7 +91,7 @@ export default function DigitalEducationPage() {
             What this work supports
           </h2>
           <ul className="mt-8 grid max-w-3xl gap-5">
-            {digitalProgram.supports.map((line) => (
+            {program.supports.map((line) => (
               <li key={line} className="flex gap-3 text-lg leading-8 text-secondary">
                 <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-primary" />
                 <span>{line}</span>
@@ -70,17 +104,13 @@ export default function DigitalEducationPage() {
               <p className="text-xs font-semibold tracking-[0.14em] text-label uppercase">
                 Who it is for
               </p>
-              <p className="mt-4 text-lg leading-8 text-heading">
-                {digitalProgram.who}
-              </p>
+              <p className="mt-4 text-lg leading-8 text-heading">{program.who}</p>
             </div>
             <div className="rounded-2xl bg-soft p-8">
               <p className="text-xs font-semibold tracking-[0.14em] text-label uppercase">
                 How it happens
               </p>
-              <p className="mt-4 text-lg leading-8 text-heading">
-                {digitalProgram.how}
-              </p>
+              <p className="mt-4 text-lg leading-8 text-heading">{program.how}</p>
             </div>
           </div>
 
@@ -89,15 +119,15 @@ export default function DigitalEducationPage() {
           </h2>
           <ul className="mt-8 max-w-3xl">
             {others.map((area) => (
-              <li key={area.number} className="flex gap-6 py-3">
+              <li key={area.slug} className="flex gap-6 py-3">
                 <p className="pt-1 text-sm text-secondary">{area.number}</p>
                 <div>
                   <h3 className="font-heading text-lg font-medium text-heading">
-                    {area.title}
+                    <Link href={`/programs/${area.slug}`} className="hover:text-primary">
+                      {area.title}
+                    </Link>
                   </h3>
-                  <p className="mt-1 text-sm leading-6 text-secondary">
-                    {area.text}
-                  </p>
+                  <p className="mt-1 text-sm leading-6 text-secondary">{area.text}</p>
                 </div>
               </li>
             ))}
