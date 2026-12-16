@@ -22,8 +22,9 @@ const gaps = [
 export default function AboutPage() {
   return (
     <main>
+      {/* 1. Who we are */}
       <section className="bg-soft">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-20 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-20 lg:grid-cols-2">
           <div>
             <p className="text-sm text-secondary">
               <Link href="/" className="hover:text-heading">
@@ -46,10 +47,7 @@ export default function AboutPage() {
             className="h-80 w-full rounded-2xl object-cover"
           />
         </div>
-      </section>
-
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-2">
           <div className="border-t border-line pt-6">
             <p className="text-xs font-semibold tracking-[0.14em] text-label">
               OUR VISION
@@ -72,7 +70,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-soft">
+      {/* 2. The challenge */}
+      <section className="bg-white">
         <div className="mx-auto grid max-w-6xl items-start gap-10 px-6 py-20 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <h2 className={sectionTitle}>The challenge</h2>
@@ -98,7 +97,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white">
+      {/* 3. The work */}
+      <section className="bg-soft">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <h2 className={sectionTitle}>What we work on</h2>
           <ol className="mt-10 grid gap-x-12 sm:grid-cols-2">
@@ -114,20 +114,15 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className={sectionTitle}>How we work</h2>
-          <p className="mt-6 max-w-2xl leading-7 text-secondary">
-            The approach is holistic and inclusive. It combines training,
-            mentorship, community engagement, and partnerships, with practical
-            learning and real-world application.
+          <p className="mt-10 max-w-2xl border-t border-line pt-6 leading-7 text-secondary">
+            How we work: the approach is holistic and inclusive. It combines
+            training, mentorship, community engagement, and partnerships, with
+            practical learning and real-world application.
           </p>
         </div>
       </section>
 
+      {/* 4. People */}
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <h2 className={sectionTitle}>Team</h2>
@@ -147,21 +142,19 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
 
-      <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className={sectionTitle}>Be part of the work</h2>
-          <p className="mt-4 max-w-xl text-secondary">
-            Join a program, or offer your time as a mentor, trainer, or
-            organizer.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/register">Join a program</Button>
-            <Button href="/volunteer" kind="outline">
-              Volunteer
-            </Button>
+          <div className="mt-16 border-t border-line pt-10">
+            <h2 className={sectionTitle}>Be part of the work</h2>
+            <p className="mt-4 max-w-xl text-secondary">
+              Join a program, or offer your time as a mentor, trainer, or
+              organizer.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/register">Join a program</Button>
+              <Button href="/volunteer" kind="outline">
+                Volunteer
+              </Button>
+            </div>
           </div>
         </div>
       </section>
