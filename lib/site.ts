@@ -220,6 +220,9 @@ export const partnerWays = [
   "A local project",
 ];
 
+// Ways to volunteer. The form does not send a real application yet.
+export const volunteerWays = ["Mentor", "Trainer", "Organizer"];
+
 // Eight things the About page lists under "What we work on".
 export const workPoints = [
   "Promote digital literacy.",

@@ -1,46 +1,51 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/lib/site";
+import { site, volunteerWays } from "@/lib/site";
 
 // The application form. Submit does not send anything yet.
 export function VolunteerForm() {
-  const [name, setName] = useState("Neema Charles");
-  const [phone, setPhone] = useState("0754 112 340");
-  const [email, setEmail] = useState("neema@email.com");
-  const [place, setPlace] = useState("Kinondoni, Dar es Salaam");
-  const [help, setHelp] = useState("Mentor, trainer, or organizer");
-  const [message, setMessage] = useState("I can help with Saturday sessions");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [place, setPlace] = useState("");
+  const [help, setHelp] = useState("");
+  const [message, setMessage] = useState("");
 
   // The line turns teal while the field is in use.
   const line =
-    "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none focus:border-primary";
+    "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
   return (
     <div className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]">
       <div>
-        <label className="block text-sm text-secondary">
-          Full name
-          <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            className={line}
-          />
-        </label>
-        <label className="mt-8 block text-sm text-secondary">
-          Phone
-          <input
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
-            className={line}
-          />
-        </label>
+        <div className="grid gap-8 sm:grid-cols-2">
+          <label className="block text-sm text-secondary">
+            Full name
+            <input
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Neema Charles"
+              className={line}
+            />
+          </label>
+          <label className="block text-sm text-secondary">
+            Phone
+            <input
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              placeholder="0754 112 340"
+              className={line}
+            />
+          </label>
+        </div>
         <label className="mt-8 block text-sm text-secondary">
           Email
           <input
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            placeholder="neema@email.com"
             className={line}
           />
         </label>
@@ -49,23 +54,38 @@ export function VolunteerForm() {
           <input
             value={place}
             onChange={(event) => setPlace(event.target.value)}
+            placeholder="Kinondoni, Dar es Salaam"
             className={line}
           />
         </label>
-        <label className="mt-8 block text-sm text-secondary">
+
+        <p className="mt-10 font-heading text-lg font-medium text-heading">
           How you can help
-          <input
-            value={help}
-            onChange={(event) => setHelp(event.target.value)}
-            className={line}
-          />
-        </label>
-        <label className="mt-8 block text-sm text-secondary">
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {volunteerWays.map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              onClick={() => setHelp(choice)}
+              className={`rounded-full px-4 py-2 text-sm ${
+                help === choice
+                  ? "bg-primary text-white"
+                  : "border border-line text-heading hover:border-primary"
+              }`}
+            >
+              {choice}
+            </button>
+          ))}
+        </div>
+
+        <label className="mt-10 block text-sm text-secondary">
           Message
           <textarea
             value={message}
-            rows={3}
+            rows={4}
             onChange={(event) => setMessage(event.target.value)}
+            placeholder="I can help with Saturday sessions"
             className={`${line} resize-none`}
           />
         </label>
@@ -82,24 +102,15 @@ export function VolunteerForm() {
 
       <aside className="lg:sticky lg:top-28">
         <p className="font-heading text-lg font-medium text-heading">
-          Before you apply
+          What happens next
         </p>
         <p className="mt-4 max-w-xs leading-7 text-secondary">
-          Mentors, trainers, and organizers are all needed.
+          We read every note and reply by phone or email.
         </p>
         <p className="mt-8 border-t border-line pt-4 text-sm text-secondary">
           Phone:{" "}
           <a href={site.phoneHref} className="text-heading hover:text-primary">
             {site.phone}
-          </a>
-        </p>
-        <p className="mt-4 border-t border-line pt-4 text-sm text-secondary">
-          Instagram:{" "}
-          <a
-            href={site.instagramHref}
-            className="text-heading hover:text-primary"
-          >
-            {site.instagram}
           </a>
         </p>
         <p className="mt-4 border-t border-line pt-4 text-sm">
