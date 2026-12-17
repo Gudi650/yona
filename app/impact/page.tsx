@@ -24,25 +24,20 @@ export default function ImpactPage() {
             <span className="px-2">/</span>
             Impact
           </p>
-          <div className="mt-8 grid items-start gap-12 lg:grid-cols-[0.75fr_1.25fr]">
-            <div>
-              <h1 className={sectionTitle}>Impact and stories</h1>
-              <p className="mt-5 max-w-sm text-lg leading-8 text-secondary">
-                Young people trained, places reached, and the work still
-                underway.
-              </p>
-            </div>
-            <ul className="grid grid-cols-2 gap-x-8 gap-y-10">
-              {stats.map((stat) => (
-                <li key={stat.label} className="border-t border-line pt-6">
-                  <p className="font-heading text-4xl font-medium text-heading md:text-5xl">
-                    {stat.number}
-                  </p>
-                  <p className="mt-3 text-sm text-label">{stat.label}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <h1 className={`mt-8 ${sectionTitle}`}>Impact and stories</h1>
+          <p className="mt-5 max-w-md text-lg leading-8 text-secondary">
+            Young people trained, places reached, and the work still underway.
+          </p>
+          <ul className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+            {stats.map((stat) => (
+              <li key={stat.label} className="border-t border-line pt-6">
+                <p className="font-heading text-4xl font-medium text-heading md:text-5xl">
+                  {stat.number}
+                </p>
+                <p className="mt-3 text-sm text-label">{stat.label}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
