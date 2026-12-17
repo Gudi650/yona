@@ -115,7 +115,7 @@ export const stories = [
     title: "Saturday at the laptop",
     text: "Students wrote a CV and sent a first email.",
     photo:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80",
   },
   {
     slug: "market-day-for-founders",
@@ -123,7 +123,7 @@ export const stories = [
     title: "Market day for founders",
     text: "Twelve young makers sold what they had made.",
     photo:
-      "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&fit=crop&w=900&q=80",
   },
   {
     slug: "a-school-garden-day",
@@ -131,7 +131,7 @@ export const stories = [
     title: "A school garden day",
     text: "Youth planted shade trees and set a watering rota.",
     photo:
-      "https://images.unsplash.com/photo-1466692476866-aef0d4d80a3d?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
@@ -140,7 +140,7 @@ export const gallery = [
   {
     label: "Digital lab",
     photo:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=700&q=80",
   },
   {
     label: "Training room",
@@ -150,7 +150,7 @@ export const gallery = [
   {
     label: "Youth circle",
     photo:
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=700&q=80",
   },
   {
     label: "Group work",
@@ -160,12 +160,12 @@ export const gallery = [
   {
     label: "Market day",
     photo:
-      "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&fit=crop&w=700&q=80",
   },
   {
     label: "New trees",
     photo:
-      "https://images.unsplash.com/photo-1466692476866-aef0d4d80a3d?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=700&q=80",
   },
 ];
 
