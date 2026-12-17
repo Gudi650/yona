@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { focusAreas, stats, waysToHelp } from "@/lib/site";
+import { focusAreas, waysToHelp } from "@/lib/site";
 import { Button } from "@/components/Button";
+import { StatNumbers } from "@/components/StatNumbers";
 
 // Shared look for the big section titles.
 const sectionTitle =
@@ -201,16 +202,7 @@ function Impact() {
     <section className="bg-white">
       <div className="mx-auto max-w-6xl px-6 py-20">
         <h2 className={sectionTitle}>Our impact</h2>
-        <ul className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
-          {stats.map((stat) => (
-            <li key={stat.label} className="border-t border-line pt-6">
-              <p className="font-heading text-4xl font-medium text-heading md:text-5xl">
-                {stat.number}
-              </p>
-              <p className="mt-3 text-sm text-label">{stat.label}</p>
-            </li>
-          ))}
-        </ul>
+        <StatNumbers className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4" />
       </div>
     </section>
   );

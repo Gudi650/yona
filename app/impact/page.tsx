@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { gallery, reports, stats, stories } from "@/lib/site";
+import { StatNumbers } from "@/components/StatNumbers";
+import { gallery, reports, stories } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Impact | YONA Foundation",
@@ -28,16 +29,7 @@ export default function ImpactPage() {
           <p className="mt-5 max-w-md text-lg leading-8 text-secondary">
             Young people trained, places reached, and the work still underway.
           </p>
-          <ul className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
-            {stats.map((stat) => (
-              <li key={stat.label} className="border-t border-line pt-6">
-                <p className="font-heading text-4xl font-medium text-heading md:text-5xl">
-                  {stat.number}
-                </p>
-                <p className="mt-3 text-sm text-label">{stat.label}</p>
-              </li>
-            ))}
-          </ul>
+          <StatNumbers className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4" />
         </div>
       </section>
 
