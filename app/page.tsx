@@ -218,7 +218,7 @@ function GetInvolved() {
         <h2 className={sectionTitle}>Get involved</h2>
         <ul className="grid gap-8 sm:grid-cols-3">
           {waysToHelp.map((way) => (
-            <li key={way.title} className="flex flex-col border-t border-line pt-6">
+            <li key={way.title} className="flex flex-col border-t border-line pt-6 transition duration-200 hover:-translate-y-1 hover:border-primary">
               <h3 className="font-heading text-xl font-medium text-heading">
                 {way.title}
               </h3>
