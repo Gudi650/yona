@@ -107,33 +107,41 @@ export const stats = [
   { number: "14", label: "partners" },
 ];
 
-// Stories on the Impact page. The story pages themselves come later.
+// Stories. `text` is the short line on Impact. `body` is the story page.
 export const stories = [
   {
     slug: "saturday-at-the-laptop",
     date: "12 Mar 2026",
+    place: "Mwanza",
     title: "Saturday at the laptop",
     text: "Students wrote a CV and sent a first email.",
+    body: "On a Saturday morning in Mwanza, Form Four students opened a shared laptop and practised the week's skills: a one-page CV, an email address, and a short message to a mentor. Two stayed back to help the next group log in.",
     photo:
-      "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1400&q=80",
   },
   {
     slug: "market-day-for-founders",
     date: "02 Feb 2026",
     title: "Market day for founders",
     text: "Twelve young makers sold what they had made.",
+    body: "Twelve young makers laid out what they had made and sold it on market day. They set a price, spoke with buyers, and counted the money at the end.",
     photo:
-      "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&fit=crop&w=1400&q=80",
   },
   {
     slug: "a-school-garden-day",
     date: "18 Jan 2026",
     title: "A school garden day",
     text: "Youth planted shade trees and set a watering rota.",
+    body: "Youth planted shade trees in the school yard and wrote a watering rota, so the trees would still be looked after after the day ended.",
     photo:
-      "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1400&q=80",
   },
 ];
+
+export function getStory(slug: string) {
+  return stories.find((story) => story.slug === slug);
+}
 
 // Six photos under Gallery. Swap the link when you have your own picture.
 export const gallery = [
