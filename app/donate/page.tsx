@@ -13,9 +13,9 @@ const sectionTitle =
 
 export default function DonatePage() {
   return (
-    <main className="bg-soft">
-      <section>
-        <div className="mx-auto max-w-6xl px-6 pb-6 pt-16">
+    <main>
+      <section className="bg-soft">
+        <div className="mx-auto max-w-6xl px-6 py-16">
           <p className="text-sm text-secondary">
             <Link href="/" className="hover:text-heading">
               Home
@@ -34,8 +34,8 @@ export default function DonatePage() {
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-6xl px-6 pb-20">
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-6 py-16">
           <DonateForm />
         </div>
       </section>
