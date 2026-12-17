@@ -13,9 +13,9 @@ const sectionTitle =
 
 export default function DonatePage() {
   return (
-    <main>
-      <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-6 py-16">
+    <main className="bg-soft">
+      <section>
+        <div className="mx-auto max-w-6xl px-6 pb-6 pt-16">
           <p className="text-sm text-secondary">
             <Link href="/" className="hover:text-heading">
               Home
@@ -28,14 +28,14 @@ export default function DonatePage() {
             Donate
           </p>
           <h1 className={`mt-8 ${sectionTitle}`}>Give</h1>
-          <p className="mt-5 max-w-md text-lg leading-8 text-secondary">
+          <p className="mt-5 text-secondary">
             Fund training, tools and community projects for young people.
           </p>
         </div>
       </section>
 
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-16">
+      <section>
+        <div className="mx-auto max-w-6xl px-6 pb-20">
           <DonateForm />
         </div>
       </section>
