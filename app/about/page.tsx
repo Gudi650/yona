@@ -107,7 +107,8 @@ export default function AboutPage() {
             {workPoints.map((point, index) => (
               <li
                 key={point}
-                className="flex gap-4 border-t border-line py-5 text-secondary"
+                data-d={String(index)}
+                className="rise flex gap-4 border-t border-line py-5 text-secondary"
               >
                 <span className="font-heading text-sm font-semibold text-label">
                   {String(index + 1).padStart(2, "0")}
