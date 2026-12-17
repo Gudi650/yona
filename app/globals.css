@@ -58,6 +58,8 @@ body {
 }
 .js .rise.is-in[data-d="1"] { animation-delay: 0.12s; }
 .js .rise.is-in[data-d="2"] { animation-delay: 0.24s; }
+.js .rise.is-in[data-d="3"] { animation-delay: 0.36s; }
+.js .rise.is-in[data-d="4"] { animation-delay: 0.48s; }
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }

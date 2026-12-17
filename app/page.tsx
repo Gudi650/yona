@@ -175,20 +175,22 @@ function WhatWeDo() {
           data-d="1"
         />
 
-        <ul className="rise border-t border-line lg:col-start-2 lg:row-start-2" data-d="2">
-          {focusAreas.map((area) => (
+        <ul className="border-t border-line lg:col-start-2 lg:row-start-2">
+          {focusAreas.map((area, index) => (
             <li
               key={area.number}
-              className="group flex gap-5 border-b border-line py-6 transition-transform duration-200 hover:translate-x-2"
+              className="group border-b border-line transition-transform duration-200 hover:translate-x-2"
             >
-              <p className="pt-1 font-heading text-sm font-semibold text-label">
-                {area.number}
-              </p>
-              <div>
-                <h3 className="font-heading text-xl font-medium text-heading transition-colors group-hover:text-primary">
-                  {area.title}
-                </h3>
-                <p className="mt-1 text-sm leading-6 text-secondary">{area.text}</p>
+              <div className="rise flex gap-5 py-6" data-d={String(index)}>
+                <p className="pt-1 font-heading text-sm font-semibold text-label">
+                  {area.number}
+                </p>
+                <div>
+                  <h3 className="font-heading text-xl font-medium text-heading transition-colors group-hover:text-primary">
+                    {area.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-secondary">{area.text}</p>
+                </div>
               </div>
             </li>
           ))}
