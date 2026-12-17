@@ -2,12 +2,26 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { navLinks } from "@/lib/site";
 import { Button } from "@/components/Button";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 
 // The white bar at the top of every page.
+// Donate, volunteer, partner, and register sit under Get involved.
+const involved = ["/donate", "/volunteer", "/partner", "/register"];
+
+function linkIsActive(pathname: string, href: string) {
+  if (href === "/get-involved") {
+    return (
+      pathname === href || involved.some((path) => pathname.startsWith(path))
+    );
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function Header() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
@@ -32,7 +46,11 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-secondary hover:text-heading"
+              className={`text-sm ${
+                linkIsActive(pathname, link.href)
+                  ? "font-semibold text-primary"
+                  : "text-secondary hover:text-heading"
+              }`}
             >
               {link.label}
             </Link>
@@ -64,7 +82,11 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-secondary"
+              className={
+                linkIsActive(pathname, link.href)
+                  ? "font-semibold text-primary"
+                  : "text-secondary"
+              }
               onClick={closeMenu}
             >
               {link.label}
