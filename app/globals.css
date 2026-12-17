@@ -48,6 +48,21 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Who we are and What we do. Hidden until rise.js marks them on screen. */
+.js .rise {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.js .rise.is-in {
+  animation: rise-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.js .rise.is-in[data-d="1"] { animation-delay: 0.12s; }
+.js .rise.is-in[data-d="2"] { animation-delay: 0.24s; }
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
 @keyframes hero-tilt-a {
   from { transform: rotate(0deg); }
   to { transform: rotate(-16deg); }

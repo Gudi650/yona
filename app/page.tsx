@@ -110,7 +110,7 @@ function WhoWeAre() {
     <section className="bg-white">
       <div className="mx-auto max-w-6xl px-6 py-20">
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
+          <div className="rise">
             <h2 className={sectionTitle}>Who we are</h2>
             <p className="mt-6 max-w-md leading-7 text-secondary">
               YONA Foundation is a youth-centered non-profit organization shaping
@@ -120,7 +120,7 @@ function WhoWeAre() {
           </div>
 
           <div className="grid gap-8">
-            <div className="border-t border-line pt-6">
+            <div className="rise border-t border-line pt-6" data-d="1">
               <p className="text-xs font-semibold tracking-[0.14em] text-label">
                 OUR VISION
               </p>
@@ -129,7 +129,7 @@ function WhoWeAre() {
                 community action, and care for the environment.
               </p>
             </div>
-            <div className="border-t border-line pt-6">
+            <div className="rise border-t border-line pt-6" data-d="2">
               <p className="text-xs font-semibold tracking-[0.14em] text-label">
                 OUR MISSION
               </p>
@@ -157,7 +157,7 @@ function WhatWeDo() {
   return (
     <section className="bg-soft">
       <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-6 py-20 lg:grid-cols-[36rem_1fr] lg:grid-rows-[auto_1fr]">
-        <div>
+        <div className="rise">
           <h2 className={sectionTitle}>What we do</h2>
           {/* This line sets the photo width, so the photo ends at the word "real". */}
           <p className="mt-4 leading-7 text-secondary lg:w-fit">
@@ -171,10 +171,11 @@ function WhatWeDo() {
         <img
           src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80"
           alt="Young people working together around a laptop"
-          className=" h-72 w-full rounded-2xl object-cover lg:col-start-1 lg:row-start-2 lg:h-full lg:w-0 lg:min-w-full"
+          className="rise h-72 w-full rounded-2xl object-cover lg:col-start-1 lg:row-start-2 lg:h-full lg:w-0 lg:min-w-full"
+          data-d="1"
         />
 
-        <ul className="border-t border-line lg:col-start-2 lg:row-start-2">
+        <ul className="rise border-t border-line lg:col-start-2 lg:row-start-2" data-d="2">
           {focusAreas.map((area) => (
             <li
               key={area.number}
