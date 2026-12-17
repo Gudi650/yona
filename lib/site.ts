@@ -197,6 +197,17 @@ export const waysToHelp = [
   },
 ];
 
+// The Get involved page adds a fourth way. The homepage keeps the three above.
+export const getInvolved = [
+  ...waysToHelp,
+  {
+    title: "Join a program",
+    text: "Register for one of the five focus areas.",
+    button: "Register",
+    href: "/register",
+  },
+];
+
 // Eight things the About page lists under "What we work on".
 export const workPoints = [
   "Promote digital literacy.",
