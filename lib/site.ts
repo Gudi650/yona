@@ -212,6 +212,14 @@ export const getInvolved = [
 export const giftAmounts = ["10,000", "25,000", "50,000", "Other"];
 export const giftMethods = ["M-Pesa", "Tigo Pesa", "Airtel Money", "Card"];
 
+// Ways to partner. The form does not send a real inquiry yet.
+export const partnerWays = [
+  "Training space",
+  "Funding",
+  "Skills",
+  "A local project",
+];
+
 // Eight things the About page lists under "What we work on".
 export const workPoints = [
   "Promote digital literacy.",

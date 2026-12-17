@@ -1,19 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/lib/site";
+import { partnerWays, site } from "@/lib/site";
 
 // The inquiry form. Send does not send anything yet.
 export function PartnerForm() {
-  const [organization, setOrganization] = useState("Coastal Youth Network");
-  const [name, setName] = useState("Joseph Mwita");
-  const [phone, setPhone] = useState("0754 220 118");
-  const [email, setEmail] = useState("joseph@email.com");
-  const [idea, setIdea] = useState("A shared training space in Mwanza");
+  const [organization, setOrganization] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [way, setWay] = useState("");
+  const [idea, setIdea] = useState("");
 
   // The line turns teal while the field is in use.
   const line =
-    "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none focus:border-primary";
+    "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
   return (
     <div className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]">
@@ -23,40 +24,69 @@ export function PartnerForm() {
           <input
             value={organization}
             onChange={(event) => setOrganization(event.target.value)}
+            placeholder="Coastal Youth Network"
             className={line}
           />
         </label>
-        <label className="mt-8 block text-sm text-secondary">
-          Your name
-          <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            className={line}
-          />
-        </label>
-        <label className="mt-8 block text-sm text-secondary">
-          Phone
-          <input
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
-            className={line}
-          />
-        </label>
+        <div className="mt-8 grid gap-8 sm:grid-cols-2">
+          <label className="block text-sm text-secondary">
+            Your name
+            <input
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Joseph Mwita"
+              className={line}
+            />
+          </label>
+          <label className="block text-sm text-secondary">
+            Phone
+            <input
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              placeholder="0754 220 118"
+              className={line}
+            />
+          </label>
+        </div>
         <label className="mt-8 block text-sm text-secondary">
           Email
           <input
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            placeholder="joseph@email.com"
             className={line}
           />
         </label>
-        <label className="mt-8 block text-sm text-secondary">
+
+        <p className="mt-10 font-heading text-lg font-medium text-heading">
+          How would you like to partner?
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          {partnerWays.map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              onClick={() => setWay(choice)}
+              className={`rounded-full px-4 py-2 text-sm ${
+                way === choice
+                  ? "bg-primary text-white"
+                  : "border border-line text-heading hover:border-primary"
+              }`}
+            >
+              {choice}
+            </button>
+          ))}
+        </div>
+
+        <label className="mt-10 block text-sm text-secondary">
           What do you have in mind?
-          <input
+          <textarea
             value={idea}
+            rows={4}
             onChange={(event) => setIdea(event.target.value)}
-            className={line}
+            placeholder="A shared training space in Mwanza"
+            className={`${line} resize-none`}
           />
         </label>
         <p className="mt-8 text-sm leading-6 text-secondary">
@@ -72,10 +102,10 @@ export function PartnerForm() {
 
       <aside className="lg:sticky lg:top-28">
         <p className="font-heading text-lg font-medium text-heading">
-          Partnerships
+          What happens next
         </p>
         <p className="mt-4 max-w-xs leading-7 text-secondary">
-          Local, national, and global partners are welcome.
+          We read every note and reply by phone or email.
         </p>
         <p className="mt-8 border-t border-line pt-4 text-sm text-secondary">
           Phone:{" "}
