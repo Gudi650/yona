@@ -134,7 +134,7 @@ export default function AboutPage() {
           </p>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((person) => (
-              <li key={person.name} className="border-t border-line pt-6">
+              <li key={person.name} className="border-t border-line pt-6 transition duration-200 hover:-translate-y-1 hover:border-primary">
                 <p className="font-heading text-xl text-heading">{person.name}</p>
                 <p className="mt-2 text-sm text-label">{person.role}</p>
                 <img
