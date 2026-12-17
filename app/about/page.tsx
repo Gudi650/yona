@@ -25,7 +25,7 @@ export default function AboutPage() {
       {/* 1. Who we are */}
       <section className="bg-soft">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-20 lg:grid-cols-2">
-          <div>
+          <div className="rise">
             <p className="text-sm text-secondary">
               <Link href="/" className="hover:text-heading">
                 Home
@@ -44,11 +44,12 @@ export default function AboutPage() {
           <img
             src="/images/classroom.jpg"
             alt="Young people in a training session"
-            className="h-80 w-full rounded-2xl object-cover"
+            className="rise h-80 w-full rounded-2xl object-cover"
+            data-d="1"
           />
         </div>
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-2">
-          <div className="border-t border-line pt-6">
+          <div className="rise border-t border-line pt-6" data-d="2">
             <p className="text-xs font-semibold tracking-[0.14em] text-label">
               OUR VISION
             </p>
@@ -57,7 +58,7 @@ export default function AboutPage() {
               community action, and care for the environment.
             </p>
           </div>
-          <div className="border-t border-line pt-6">
+          <div className="rise border-t border-line pt-6" data-d="3">
             <p className="text-xs font-semibold tracking-[0.14em] text-label">
               OUR MISSION
             </p>
