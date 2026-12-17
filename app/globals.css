@@ -24,29 +24,24 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Homepage hero. The end pose is set here so reduced motion still looks right. */
-.hero-tilt-a { transform: rotate(-16deg); }
-.hero-tilt-b { transform: rotate(8deg); }
-.hero-tilt-c { transform: rotate(14deg); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-line {
-    animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .hero-line:nth-child(1) { animation-delay: 0.05s; }
-  .hero-line:nth-child(2) { animation-delay: 0.14s; }
-  .hero-line:nth-child(3) { animation-delay: 0.23s; }
-  .hero-line:nth-child(4) { animation-delay: 0.32s; }
-  .hero-line:nth-child(5) { animation-delay: 0.41s; }
-
-  .hero-tilt-a { animation: hero-tilt-a 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .hero-tilt-b { animation: hero-tilt-b 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
-  .hero-tilt-c { animation: hero-tilt-c 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
-
-  .hero-drift-a { animation: hero-drift-a 8s ease-in-out 0.9s infinite; }
-  .hero-drift-b { animation: hero-drift-b 9s ease-in-out 1.05s infinite; }
-  .hero-drift-c { animation: hero-drift-c 8.5s ease-in-out 1.2s infinite; }
+/* Homepage hero. Windows animation effects are off on this computer,
+   so the browser asks pages to stay still. These still play. */
+.hero-line {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.hero-line:nth-child(1) { animation-delay: 0.05s; }
+.hero-line:nth-child(2) { animation-delay: 0.14s; }
+.hero-line:nth-child(3) { animation-delay: 0.23s; }
+.hero-line:nth-child(4) { animation-delay: 0.32s; }
+.hero-line:nth-child(5) { animation-delay: 0.41s; }
+
+.hero-tilt-a { animation: hero-tilt-a 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-tilt-b { animation: hero-tilt-b 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+.hero-tilt-c { animation: hero-tilt-c 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+
+.hero-drift-a { animation: hero-drift-a 8s ease-in-out 0.9s infinite; }
+.hero-drift-b { animation: hero-drift-b 9s ease-in-out 1.05s infinite; }
+.hero-drift-c { animation: hero-drift-c 8.5s ease-in-out 1.2s infinite; }
 
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(14px); }
