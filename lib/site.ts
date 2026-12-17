@@ -208,6 +208,10 @@ export const getInvolved = [
   },
 ];
 
+// Choices on the Donate page. The form does not take a real payment.
+export const giftAmounts = ["10,000", "25,000", "50,000", "Other"];
+export const giftMethods = ["M-Pesa", "Tigo Pesa", "Airtel Money", "Card"];
+
 // Eight things the About page lists under "What we work on".
 export const workPoints = [
   "Promote digital literacy.",
