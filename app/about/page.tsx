@@ -85,7 +85,8 @@ export default function AboutPage() {
               {gaps.map((gap) => (
                 <li
                   key={gap}
-                  className="border-t border-line py-4 font-heading text-xl text-heading"
+                  data-d={String(gaps.indexOf(gap))}
+                  className="rise border-t border-line py-4 font-heading text-xl text-heading"
                 >
                   {gap}
                 </li>
