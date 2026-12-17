@@ -26,13 +26,13 @@ function Hero() {
           <p className="text-xs font-semibold tracking-[0.14em] text-label">
             YOUTH-CENTERED · NON-PROFIT · TANZANIA
           </p>
-          {/* Each line is its own row on a wide screen, same as the design. */}
+          {/* Each line fades up on its own. On a wide screen each line is its own row. */}
           <h1 className="mt-5 font-heading text-4xl font-medium leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.25rem]">
-            <span className="lg:block">Nurturing a</span>{" "}
-            <span className="lg:block">generation of</span>{" "}
-            <span className="lg:block">informed, innovative</span>{" "}
-            <span className="lg:block">and responsible</span>{" "}
-            <span className="lg:block">youth.</span>
+            <span className="hero-line inline-block lg:block">Nurturing a</span>{" "}
+            <span className="hero-line inline-block lg:block">generation of</span>{" "}
+            <span className="hero-line inline-block lg:block">informed, innovative</span>{" "}
+            <span className="hero-line inline-block lg:block">and responsible</span>{" "}
+            <span className="hero-line inline-block lg:block">youth.</span>
           </h1>
           <p className="mt-6 max-w-md text-base leading-7 text-secondary">
             We empower young people through transformative learning,
@@ -52,7 +52,8 @@ function Hero() {
           <span className="absolute left-6 top-2 h-3.5 w-3.5 rounded-full bg-accent" />
           <span className="absolute right-4 top-16 h-2.5 w-2.5 rounded-full bg-band" />
 
-          <PhotoFrame className="left-0 top-16 w-40 -rotate-[16deg]">
+          {/* Outer box drifts. Inner frame tilts into the angle from the design. */}
+          <PhotoFrame place="left-0 top-16 w-40" drift="hero-drift-a" tilt="hero-tilt-a">
             <img
               src="/images/hero-a.jpg"
               alt="A young woman learning on a laptop"
@@ -60,7 +61,7 @@ function Hero() {
             />
           </PhotoFrame>
 
-          <PhotoFrame className="left-[132px] top-0 z-10 w-44 rotate-[8deg]">
+          <PhotoFrame place="left-[132px] top-0 z-10 w-44" drift="hero-drift-b" tilt="hero-tilt-b">
             <img
               src="/images/hero-c.jpg"
               alt="Five young people sitting together outdoors"
@@ -68,7 +69,7 @@ function Hero() {
             />
           </PhotoFrame>
 
-          <PhotoFrame className="right-2 top-12 w-40 rotate-[14deg]">
+          <PhotoFrame place="right-2 top-12 w-40" drift="hero-drift-c" tilt="hero-tilt-c">
             <img
               src="/images/hero-b.jpg"
               alt="Hands holding soil and a small green plant"
@@ -82,17 +83,23 @@ function Hero() {
 }
 
 function PhotoFrame({
-  className,
+  place,
+  drift,
+  tilt,
   children,
 }: {
-  className: string;
+  place: string;
+  drift: string;
+  tilt: string;
   children: React.ReactNode;
 }) {
   return (
-    <div
-      className={`absolute overflow-hidden rounded-[22px] border-[5px] border-white shadow-lg ${className}`}
-    >
-      {children}
+    <div className={`absolute ${place} ${drift}`}>
+      <div
+        className={`w-full overflow-hidden rounded-[22px] border-[5px] border-white shadow-lg ${tilt}`}
+      >
+        {children}
+      </div>
     </div>
   );
 }
