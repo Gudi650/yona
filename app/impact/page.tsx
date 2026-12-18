@@ -90,10 +90,11 @@ export default function ImpactPage() {
         <div className="mx-auto max-w-6xl px-6 py-16">
           <h2 className={sectionTitle}>Reports</h2>
           <ul className="mt-10">
-            {reports.map((report) => (
+            {reports.map((report, index) => (
               <li
                 key={report.name}
-                className="grid grid-cols-3 items-center border-t border-line py-5"
+                data-d={String(index)}
+                className="rise grid grid-cols-3 items-center border-t border-line py-5"
               >
                 <p className="font-medium text-heading">{report.name}</p>
                 <p className="text-center text-secondary">{report.year}</p>
