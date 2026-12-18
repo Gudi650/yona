@@ -123,8 +123,12 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
             Other focus areas
           </h2>
           <ul className="mt-8 max-w-3xl">
-            {others.map((area) => (
-              <li key={area.slug} className="flex gap-6 py-3">
+            {others.map((area, index) => (
+              <li
+                key={area.slug}
+                data-d={String(index)}
+                className="rise flex gap-6 py-3"
+              >
                 <p className="pt-1 text-sm text-secondary">{area.number}</p>
                 <div>
                   <h3 className="font-heading text-lg font-medium text-heading">
