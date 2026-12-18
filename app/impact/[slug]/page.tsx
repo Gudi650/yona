@@ -57,27 +57,30 @@ export default async function StoryPage({ params }: StoryPageProps) {
           Story
         </p>
 
-        <p className="mt-8 text-xs font-semibold tracking-[0.14em] text-label uppercase">
-          Stories
-        </p>
-        <h1 className="mt-3 font-heading text-4xl font-medium tracking-tight text-heading md:text-5xl">
-          {story.title}
-        </h1>
-        <p className="mt-4 text-sm text-secondary">{when}</p>
+        <div className="rise">
+          <p className="mt-8 text-xs font-semibold tracking-[0.14em] text-label uppercase">
+            Stories
+          </p>
+          <h1 className="mt-3 font-heading text-4xl font-medium tracking-tight text-heading md:text-5xl">
+            {story.title}
+          </h1>
+          <p className="mt-4 text-sm text-secondary">{when}</p>
+        </div>
 
         <img
           src={story.photo}
           alt=""
-          className="mt-8 aspect-[16/10] w-full rounded-2xl object-cover"
+          className="rise mt-8 aspect-[16/10] w-full rounded-2xl object-cover"
+          data-d="1"
         />
-        <p className="mt-8 text-lg leading-8 text-secondary">{story.body}</p>
+        <p className="rise mt-8 text-lg leading-8 text-secondary">{story.body}</p>
 
         <h2 className="mt-16 font-heading text-3xl font-medium tracking-tight text-heading">
           More stories
         </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {others.map((item) => (
-            <li key={item.slug}>
+          {others.map((item, index) => (
+            <li key={item.slug} data-d={String(index)} className="rise">
               <Link
                 href={`/impact/${item.slug}`}
                 className="block rounded-2xl bg-soft p-6 hover:bg-line"
