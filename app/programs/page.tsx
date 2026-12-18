@@ -71,7 +71,7 @@ export default function ProgramsPage() {
       </section>
 
       {/* Teal band, same as the design. */}
-      <section className="bg-band">
+      <section className="rise bg-band">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <h2 className="font-heading text-4xl font-medium tracking-tight text-ink">
             Ready to take part?
