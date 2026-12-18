@@ -38,8 +38,8 @@ export default function ImpactPage() {
         <div className="mx-auto max-w-6xl px-6 py-16">
           <h2 className={sectionTitle}>Stories</h2>
           <ul className="mt-10 grid gap-10 md:grid-cols-3">
-            {stories.map((story) => (
-              <li key={story.slug}>
+            {stories.map((story, index) => (
+              <li key={story.slug} data-d={String(index)} className="rise">
                 <img
                   src={story.photo}
                   alt=""
