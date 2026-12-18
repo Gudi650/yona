@@ -144,7 +144,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
         </div>
       </section>
 
-      <section className="bg-band">
+      <section className="rise bg-band">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <h2 className="font-heading text-4xl font-medium tracking-tight text-ink">
             Register your interest
