@@ -24,7 +24,7 @@ export default function GetInvolvedPage() {
             <span className="px-2">/</span>
             Get involved
           </p>
-          <h1 className={`mt-8 ${sectionTitle}`}>Get involved</h1>
+          <h1 className={`rise mt-8 ${sectionTitle}`}>Get involved</h1>
           <p className="mt-5 max-w-md text-lg leading-8 text-secondary">
             Give, volunteer, partner, or register for a program.
           </p>
@@ -34,20 +34,25 @@ export default function GetInvolvedPage() {
       {/* 2. One row for each way to take part */}
       <section className="bg-white">
         <ul className="mx-auto max-w-6xl px-6 py-16">
-          {getInvolved.map((way) => (
+          {getInvolved.map((way, index) => (
             <li
               key={way.title}
-              className="flex flex-col gap-5 border-t border-line py-6 sm:flex-row sm:items-center sm:justify-between"
+              className="border-t border-line transition duration-200 hover:-translate-y-1 hover:border-primary"
             >
-              <div>
-                <h2 className="font-heading text-xl font-medium text-heading">
-                  {way.title}
-                </h2>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-secondary">
-                  {way.text}
-                </p>
+              <div
+                className="rise flex flex-col gap-5 py-6 sm:flex-row sm:items-center sm:justify-between"
+                data-d={String(index)}
+              >
+                <div>
+                  <h2 className="font-heading text-xl font-medium text-heading">
+                    {way.title}
+                  </h2>
+                  <p className="mt-2 max-w-xl text-sm leading-6 text-secondary">
+                    {way.text}
+                  </p>
+                </div>
+                <Button href={way.href}>{way.button}</Button>
               </div>
-              <Button href={way.href}>{way.button}</Button>
             </li>
           ))}
         </ul>
