@@ -25,7 +25,7 @@ export default function ProgramsPage() {
             <span className="px-2">/</span>
             Programs
           </p>
-          <h1 className={`mt-4 ${sectionTitle}`}>Five focus areas</h1>
+          <h1 className={`rise mt-4 ${sectionTitle}`}>Five focus areas</h1>
           <p className="mt-6 max-w-md leading-7 text-secondary">
             One goal: practical skills and real opportunities for Tanzanian
             youth.
