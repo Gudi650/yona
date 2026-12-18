@@ -92,8 +92,12 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
             What this work supports
           </h2>
           <ul className="mt-8 grid max-w-3xl gap-5">
-            {program.supports.map((line) => (
-              <li key={line} className="flex gap-3 text-lg leading-8 text-secondary">
+            {program.supports.map((line, index) => (
+              <li
+                key={line}
+                data-d={String(index)}
+                className="rise flex gap-3 text-lg leading-8 text-secondary"
+              >
                 <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-primary" />
                 <span>{line}</span>
               </li>
