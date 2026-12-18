@@ -25,7 +25,7 @@ export default function ImpactPage() {
             <span className="px-2">/</span>
             Impact
           </p>
-          <h1 className={`mt-8 ${sectionTitle}`}>Impact and stories</h1>
+          <h1 className={`rise mt-8 ${sectionTitle}`}>Impact and stories</h1>
           <p className="mt-5 max-w-md text-lg leading-8 text-secondary">
             Young people trained, places reached, and the work still underway.
           </p>
