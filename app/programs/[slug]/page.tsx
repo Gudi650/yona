@@ -60,7 +60,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
           </p>
 
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1.15fr_0.75fr]">
-            <div>
+            <div className="rise">
               <p className="text-xs font-semibold tracking-[0.14em] text-label uppercase">
                 Focus area {program.number}
               </p>
@@ -78,7 +78,8 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
             <img
               src="/images/classroom.jpg"
               alt="Young people in a training session"
-              className="aspect-[8/5] w-full rounded-2xl object-cover"
+              className="rise aspect-[8/5] w-full rounded-2xl object-cover"
+              data-d="1"
             />
           </div>
         </div>
