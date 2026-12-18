@@ -105,13 +105,13 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
           </ul>
 
           <div className="mt-12 grid gap-5 md:grid-cols-2">
-            <div className="rounded-2xl bg-soft p-8">
+            <div className="rise rounded-2xl bg-soft p-8">
               <p className="text-xs font-semibold tracking-[0.14em] text-label uppercase">
                 Who it is for
               </p>
               <p className="mt-4 text-lg leading-8 text-heading">{program.who}</p>
             </div>
-            <div className="rounded-2xl bg-soft p-8">
+            <div className="rise rounded-2xl bg-soft p-8" data-d="1">
               <p className="text-xs font-semibold tracking-[0.14em] text-label uppercase">
                 How it happens
               </p>
