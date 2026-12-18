@@ -71,8 +71,8 @@ export default function ImpactPage() {
         <div className="mx-auto max-w-6xl px-6 py-16">
           <h2 className={sectionTitle}>Gallery</h2>
           <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
-            {gallery.map((item) => (
-              <li key={item.label}>
+            {gallery.map((item, index) => (
+              <li key={item.label} data-d={String(index)} className="rise">
                 <img
                   src={item.photo}
                   alt={item.label}
