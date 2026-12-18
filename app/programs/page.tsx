@@ -37,27 +37,33 @@ export default function ProgramsPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <ul>
-            {focusAreas.map((area) => (
+            {focusAreas.map((area, index) => (
               <li
                 key={area.number}
-                className="group flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 transition-transform duration-200 hover:translate-x-2"
+                className="group border-t border-line transition-transform duration-200 hover:translate-x-2"
               >
-                <div className="flex gap-5">
-                  <p className="pt-1 font-heading text-sm font-semibold text-label">
-                    {area.number}
-                  </p>
-                  <div>
-                    <h2 className="font-heading text-xl font-medium text-heading transition-colors group-hover:text-primary">
-                      {area.title}
-                    </h2>
-                    <p className="mt-1 max-w-xl text-sm leading-6 text-secondary">
-                      {area.text}
+                {/* Fade sits on the inner row, so the hover slide on the li still works. */}
+                <div
+                  className="rise flex flex-wrap items-center justify-between gap-4 py-6"
+                  data-d={String(index)}
+                >
+                  <div className="flex gap-5">
+                    <p className="pt-1 font-heading text-sm font-semibold text-label">
+                      {area.number}
                     </p>
+                    <div>
+                      <h2 className="font-heading text-xl font-medium text-heading transition-colors group-hover:text-primary">
+                        {area.title}
+                      </h2>
+                      <p className="mt-1 max-w-xl text-sm leading-6 text-secondary">
+                        {area.text}
+                      </p>
+                    </div>
                   </div>
+                  <Button href={area.href} kind="outline">
+                    View program
+                  </Button>
                 </div>
-                <Button href={area.href} kind="outline">
-                  View program
-                </Button>
               </li>
             ))}
           </ul>
