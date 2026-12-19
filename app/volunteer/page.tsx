@@ -27,7 +27,7 @@ export default function VolunteerPage() {
             <span className="px-2">/</span>
             Volunteer
           </p>
-          <h1 className={`mt-8 ${sectionTitle}`}>Volunteer</h1>
+          <h1 className={`rise mt-8 ${sectionTitle}`}>Volunteer</h1>
           <p className="mt-5 text-secondary">
             Share your time and skills as a mentor, trainer, or organizer.
           </p>
