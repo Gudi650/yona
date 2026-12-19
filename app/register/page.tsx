@@ -26,7 +26,7 @@ export default function RegisterPage() {
             <span className="px-2">/</span>
             Register
           </p>
-          <h1 className={`mt-8 ${sectionTitle}`}>Join a program</h1>
+          <h1 className={`rise mt-8 ${sectionTitle}`}>Join a program</h1>
           <p className="mt-5 text-secondary">
             Register your interest in one of the five focus areas.
           </p>
