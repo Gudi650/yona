@@ -26,7 +26,7 @@ export default function PartnerPage() {
             <span className="px-2">/</span>
             Partner
           </p>
-          <h1 className={`mt-8 ${sectionTitle}`}>Partner with us</h1>
+          <h1 className={`rise mt-8 ${sectionTitle}`}>Partner with us</h1>
           <p className="mt-5 text-secondary">
             Work with us at local, national, and global levels.
           </p>

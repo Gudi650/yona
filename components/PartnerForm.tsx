@@ -18,7 +18,7 @@ export function PartnerForm() {
 
   return (
     <div className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]">
-      <div>
+      <div className="rise">
         <label className="block text-sm text-secondary">
           Organization
           <input
@@ -100,7 +100,7 @@ export function PartnerForm() {
         </button>
       </div>
 
-      <aside className="lg:sticky lg:top-28">
+      <aside className="rise lg:sticky lg:top-28" data-d="1">
         <p className="font-heading text-lg font-medium text-heading">
           What happens next
         </p>
