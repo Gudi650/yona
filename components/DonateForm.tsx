@@ -29,7 +29,7 @@ export function DonateForm() {
 
   return (
     <div className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]">
-      <div>
+      <div className="rise">
         <p className="font-heading text-lg font-medium text-heading">Amount</p>
         <div className="mt-4 flex flex-wrap gap-3">
           {giftAmounts.map((choice) => (
@@ -108,7 +108,7 @@ export function DonateForm() {
         </button>
       </div>
 
-      <aside className="lg:sticky lg:top-28">
+      <aside className="rise lg:sticky lg:top-28" data-d="1">
         <p className="font-heading text-lg font-medium text-heading">
           Your gift
         </p>

@@ -27,7 +27,7 @@ export default function DonatePage() {
             <span className="px-2">/</span>
             Donate
           </p>
-          <h1 className={`mt-8 ${sectionTitle}`}>Give</h1>
+          <h1 className={`rise mt-8 ${sectionTitle}`}>Give</h1>
           <p className="mt-5 text-secondary">
             Fund training, tools and community projects for young people.
           </p>
