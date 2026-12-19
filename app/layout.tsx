@@ -30,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script src="/rise.js?v=1" defer />
         <script src="/back-to-top.js?v=1" defer />
         <script src="/form-live.js?v=1" defer />
+        <script src="/menu.js?v=1" defer />
         <Header />
         {children}
         <Footer />

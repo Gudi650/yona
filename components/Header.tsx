@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/lib/site";
@@ -22,16 +21,11 @@ function linkIsActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  function closeMenu() {
-    setMenuOpen(false);
-  }
 
   return (
     <header className="relative bg-white">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
-        <Link href="/" className="leading-none" onClick={closeMenu}>
+        <Link href="/" className="leading-none">
           <span className="block font-heading text-2xl font-bold tracking-wide text-primary">
             YONA
           </span>
@@ -65,10 +59,11 @@ export function Header() {
         {/* On a phone, the links hide behind this button. */}
         <button
           type="button"
+          id="menu-toggle"
           className="flex flex-col gap-1.5 lg:hidden"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
           <span className="block h-0.5 w-6 bg-heading" />
           <span className="block h-0.5 w-6 bg-heading" />
@@ -76,26 +71,27 @@ export function Header() {
         </button>
       </div>
 
-      {menuOpen ? (
-        <nav className="flex flex-col gap-4 border-t border-line px-6 py-5 lg:hidden">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={
-                linkIsActive(pathname, link.href)
-                  ? "font-semibold text-primary"
-                  : "text-secondary"
-              }
-              onClick={closeMenu}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <LanguageSwitch />
-          <Button href="/donate">Donate</Button>
-        </nav>
-      ) : null}
+      {/* Always in the page. menu.js opens and closes it. */}
+      <nav
+        id="mobile-menu"
+        className="flex-col gap-4 border-t border-line px-6 py-5 lg:hidden"
+      >
+        {navLinks.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={
+              linkIsActive(pathname, link.href)
+                ? "font-semibold text-primary"
+                : "text-secondary"
+            }
+          >
+            {link.label}
+          </Link>
+        ))}
+        <LanguageSwitch />
+        <Button href="/donate">Donate</Button>
+      </nav>
     </header>
   );
 }
