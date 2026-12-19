@@ -48,6 +48,18 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Back to top. Hidden until the reader scrolls down. */
+#back-to-top {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#back-to-top.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 /* Who we are and What we do. Hidden until rise.js marks them on screen. */
 .js .rise {
   opacity: 0;
