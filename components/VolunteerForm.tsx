@@ -16,13 +16,25 @@ export function VolunteerForm() {
   const line =
     "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
+  function pill(selected: boolean) {
+    return `rounded-full px-4 py-2 text-sm ${
+      selected
+        ? "is-on bg-primary text-white"
+        : "border border-line text-heading hover:border-primary"
+    }`;
+  }
+
   return (
-    <div className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]">
+    <div
+      data-live="volunteer"
+      className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]"
+    >
       <div className="rise">
         <div className="grid gap-8 sm:grid-cols-2">
           <label className="block text-sm text-secondary">
             Full name
             <input
+              data-field="name"
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Neema Charles"
@@ -32,6 +44,7 @@ export function VolunteerForm() {
           <label className="block text-sm text-secondary">
             Phone
             <input
+              data-field="phone"
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               placeholder="0754 112 340"
@@ -42,6 +55,7 @@ export function VolunteerForm() {
         <label className="mt-8 block text-sm text-secondary">
           Email
           <input
+            data-field="email"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -52,6 +66,7 @@ export function VolunteerForm() {
         <label className="mt-8 block text-sm text-secondary">
           Where you are based
           <input
+            data-field="place"
             value={place}
             onChange={(event) => setPlace(event.target.value)}
             placeholder="Kinondoni, Dar es Salaam"
@@ -67,12 +82,10 @@ export function VolunteerForm() {
             <button
               key={choice}
               type="button"
+              data-pill="help"
+              data-value={choice}
               onClick={() => setHelp(choice)}
-              className={`rounded-full px-4 py-2 text-sm ${
-                help === choice
-                  ? "bg-primary text-white"
-                  : "border border-line text-heading hover:border-primary"
-              }`}
+              className={pill(help === choice)}
             >
               {choice}
             </button>
@@ -82,6 +95,7 @@ export function VolunteerForm() {
         <label className="mt-10 block text-sm text-secondary">
           Message
           <textarea
+            data-field="message"
             value={message}
             rows={4}
             onChange={(event) => setMessage(event.target.value)}
@@ -102,9 +116,27 @@ export function VolunteerForm() {
 
       <aside className="rise lg:sticky lg:top-28" data-d="1">
         <p className="font-heading text-lg font-medium text-heading">
-          What happens next
+          Your note
         </p>
-        <p className="mt-4 max-w-xs leading-7 text-secondary">
+        <p data-out="name" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Name
+        </p>
+        <p data-out="phone" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Phone
+        </p>
+        <p data-out="email" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Email
+        </p>
+        <p data-out="place" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Place
+        </p>
+        <p data-out="help" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          How you can help
+        </p>
+        <p data-out="message" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Message
+        </p>
+        <p className="mt-8 text-sm leading-6 text-secondary">
           We read every note and reply by phone or email.
         </p>
         <p className="mt-8 border-t border-line pt-4 text-sm text-secondary">

@@ -16,12 +16,24 @@ export function PartnerForm() {
   const line =
     "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
+  function pill(selected: boolean) {
+    return `rounded-full px-4 py-2 text-sm ${
+      selected
+        ? "is-on bg-primary text-white"
+        : "border border-line text-heading hover:border-primary"
+    }`;
+  }
+
   return (
-    <div className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]">
+    <div
+      data-live="partner"
+      className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]"
+    >
       <div className="rise">
         <label className="block text-sm text-secondary">
           Organization
           <input
+            data-field="organization"
             value={organization}
             onChange={(event) => setOrganization(event.target.value)}
             placeholder="Coastal Youth Network"
@@ -32,6 +44,7 @@ export function PartnerForm() {
           <label className="block text-sm text-secondary">
             Your name
             <input
+              data-field="name"
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Joseph Mwita"
@@ -41,6 +54,7 @@ export function PartnerForm() {
           <label className="block text-sm text-secondary">
             Phone
             <input
+              data-field="phone"
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               placeholder="0754 220 118"
@@ -51,6 +65,7 @@ export function PartnerForm() {
         <label className="mt-8 block text-sm text-secondary">
           Email
           <input
+            data-field="email"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -67,12 +82,10 @@ export function PartnerForm() {
             <button
               key={choice}
               type="button"
+              data-pill="way"
+              data-value={choice}
               onClick={() => setWay(choice)}
-              className={`rounded-full px-4 py-2 text-sm ${
-                way === choice
-                  ? "bg-primary text-white"
-                  : "border border-line text-heading hover:border-primary"
-              }`}
+              className={pill(way === choice)}
             >
               {choice}
             </button>
@@ -82,6 +95,7 @@ export function PartnerForm() {
         <label className="mt-10 block text-sm text-secondary">
           What do you have in mind?
           <textarea
+            data-field="idea"
             value={idea}
             rows={4}
             onChange={(event) => setIdea(event.target.value)}
@@ -102,9 +116,27 @@ export function PartnerForm() {
 
       <aside className="rise lg:sticky lg:top-28" data-d="1">
         <p className="font-heading text-lg font-medium text-heading">
-          What happens next
+          Your note
         </p>
-        <p className="mt-4 max-w-xs leading-7 text-secondary">
+        <p data-out="organization" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Organization
+        </p>
+        <p data-out="name" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Name
+        </p>
+        <p data-out="phone" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Phone
+        </p>
+        <p data-out="email" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Email
+        </p>
+        <p data-out="way" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          How you would like to partner
+        </p>
+        <p data-out="idea" className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+          Idea
+        </p>
+        <p className="mt-8 text-sm leading-6 text-secondary">
           We read every note and reply by phone or email.
         </p>
         <p className="mt-8 border-t border-line pt-4 text-sm text-secondary">

@@ -22,13 +22,16 @@ export function DonateForm() {
   function pill(selected: boolean) {
     return `rounded-full px-4 py-2 text-sm ${
       selected
-        ? "bg-primary text-white"
+        ? "is-on bg-primary text-white"
         : "border border-line text-heading hover:border-primary"
     }`;
   }
 
   return (
-    <div className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]">
+    <div
+      data-live="donate"
+      className="grid items-start gap-16 lg:grid-cols-[1.2fr_0.8fr]"
+    >
       <div className="rise">
         <p className="font-heading text-lg font-medium text-heading">Amount</p>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -36,6 +39,8 @@ export function DonateForm() {
             <button
               key={choice}
               type="button"
+              data-pill="amount"
+              data-value={choice}
               onClick={() => setAmount(choice)}
               className={pill(amount === choice)}
             >
@@ -43,14 +48,14 @@ export function DonateForm() {
             </button>
           ))}
         </div>
-        {amount === "Other" ? (
-          <input
-            value={other}
-            onChange={(event) => setOther(event.target.value)}
-            placeholder="Type an amount"
-            className={`max-w-xs ${line}`}
-          />
-        ) : null}
+        <input
+          data-field="other"
+          hidden={amount !== "Other"}
+          value={other}
+          onChange={(event) => setOther(event.target.value)}
+          placeholder="Type an amount"
+          className={`max-w-xs ${line}`}
+        />
 
         <p className="mt-10 font-heading text-lg font-medium text-heading">
           How you would like to give
@@ -60,6 +65,8 @@ export function DonateForm() {
             <button
               key={choice}
               type="button"
+              data-pill="method"
+              data-value={choice}
               onClick={() => setMethod(choice)}
               className={pill(method === choice)}
             >
@@ -72,6 +79,7 @@ export function DonateForm() {
           <label className="block text-sm text-secondary">
             Full name
             <input
+              data-field="name"
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Amina Juma"
@@ -81,6 +89,7 @@ export function DonateForm() {
           <label className="block text-sm text-secondary">
             Phone
             <input
+              data-field="phone"
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               placeholder="0754 112 340"
@@ -91,6 +100,7 @@ export function DonateForm() {
         <label className="mt-8 block text-sm text-secondary">
           Email
           <input
+            data-field="email"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -112,23 +122,36 @@ export function DonateForm() {
         <p className="font-heading text-lg font-medium text-heading">
           Your gift
         </p>
-        <p className="mt-4 font-heading text-4xl font-medium text-heading">
+        <p
+          data-out="amount"
+          className="mt-4 font-heading text-4xl font-medium text-heading"
+        >
           {shown}
         </p>
-        <p className="mt-8 border-t border-line pt-4 text-sm text-secondary">
+        <p
+          data-out="method"
+          className="mt-8 border-t border-line pt-4 text-sm text-secondary"
+        >
           Method: {method}
         </p>
         <p
+          data-out="name"
           className={`mt-4 border-t border-line pt-4 text-sm ${
             name ? "text-heading" : "text-secondary"
           }`}
         >
           {name || "Name"}
         </p>
-        <p className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+        <p
+          data-out="phone"
+          className="mt-4 border-t border-line pt-4 text-sm text-secondary"
+        >
           {phone || "Phone"}
         </p>
-        <p className="mt-4 border-t border-line pt-4 text-sm text-secondary">
+        <p
+          data-out="email"
+          className="mt-4 border-t border-line pt-4 text-sm text-secondary"
+        >
           {email || "Email"}
         </p>
         <p className="mt-6 text-sm leading-6 text-secondary">

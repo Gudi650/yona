@@ -29,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script src="/rise.js?v=1" defer />
         <script src="/back-to-top.js?v=1" defer />
+        <script src="/form-live.js?v=1" defer />
         <Header />
         {children}
         <Footer />
