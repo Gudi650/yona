@@ -22,7 +22,7 @@ export default function ContactPage() {
             <span className="px-2">/</span>
             Contact
           </p>
-          <h1 className={`mt-8 ${sectionTitle}`}>Contact</h1>
+          <h1 className={`rise mt-8 ${sectionTitle}`}>Contact</h1>
           <p className="mt-5 text-secondary">
             Send a message, or reach YONA directly.
           </p>
