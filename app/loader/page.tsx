@@ -21,7 +21,7 @@ export default function LoaderPage() {
             </p>
           </div>
         </div>
-        
+        <p className="loader-fade mt-6 text-sm text-secondary">Loading</p>
       </div>
     </main>
   );

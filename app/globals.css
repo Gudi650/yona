@@ -64,9 +64,10 @@ body {
 }
 @keyframes loader-blink {
   0%, 100% { opacity: 1; }
- 
+  25% { opacity: 0.5; }
   50% { opacity: 0.25; }
-
+  75% { opacity: 0.75; }
+  100% { opacity: 1; }
 }
 @keyframes loader-ring {
   to { transform: rotate(360deg); }
