@@ -48,6 +48,30 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Loading screen. Fade in, then the ring keeps turning. */
+.loader-fade {
+  animation: loader-fade 0.7s ease-out both;
+}
+.loader-blink {
+  animation: loader-blink 2.8s ease-in-out infinite;
+}
+.loader-ring {
+  animation: loader-ring 1.6s linear infinite;
+}
+@keyframes loader-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes loader-blink {
+  0%, 100% { opacity: 1; }
+ 
+  50% { opacity: 0.25; }
+
+}
+@keyframes loader-ring {
+  to { transform: rotate(360deg); }
+}
+
 /* Phone menu. Hidden until menu.js opens it. */
 #mobile-menu {
   display: none;
