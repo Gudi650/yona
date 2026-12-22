@@ -57,6 +57,12 @@ export default function AdminLoginPage() {
             >
               Sign in
             </button>
+            <p className="mt-6 text-sm text-secondary">
+              New here?{" "}
+              <Link href="/admin/signup" className="text-primary hover:text-heading">
+                Create an account
+              </Link>
+            </p>
           </form>
         </div>
       </section>
