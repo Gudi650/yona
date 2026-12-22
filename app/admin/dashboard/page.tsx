@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Dashboard | YONA Foundation",
+  description: "Choose what to update on the YONA Foundation website.",
+};
+
+const sectionTitle =
+  "font-heading text-4xl font-medium tracking-tight text-heading";
+
+// The parts of the site the admin will edit later, one page at a time.
+const sections = [
+  { title: "Contact", text: "Phone, email, WhatsApp, and Instagram." },
+  { title: "Programs", text: "The five focus areas and their pages." },
+  { title: "Stories", text: "Impact stories, photos, and reports." },
+  { title: "Team", text: "Names, roles, and photos." },
+  { title: "Impact numbers", text: "The four numbers on Home and Impact." },
+];
+
+// Dashboard screen only. Edit buttons do not open a form yet.
+export default function AdminDashboardPage() {
+  return (
+    <main>
+      <section className="bg-soft">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <p className="text-sm text-secondary">
+            <Link href="/" className="hover:text-heading">
+              Home
+            </Link>
+            <span className="px-2">/</span>
+            <Link href="/admin" className="hover:text-heading">
+              Admin
+            </Link>
+            <span className="px-2">/</span>
+            Dashboard
+          </p>
+          <h1 className={`rise mt-8 ${sectionTitle}`}>Dashboard</h1>
+          <p className="mt-5 max-w-md text-secondary">
+            Choose what to update on the YONA website.
+          </p>
+          <p className="mt-6 text-sm">
+            <Link href="/admin" className="text-primary hover:text-heading">
+              Sign out
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <ul className="mx-auto max-w-6xl px-6 py-16">
+          {sections.map((item, index) => (
+            <li
+              key={item.title}
+              className="border-t border-line transition duration-200 hover:-translate-y-1 hover:border-primary"
+            >
+              <div
+                className="rise flex flex-col gap-5 py-6 sm:flex-row sm:items-center sm:justify-between"
+                data-d={String(index)}
+              >
+                <div>
+                  <h2 className="font-heading text-xl font-medium text-heading">
+                    {item.title}
+                  </h2>
+                  <p className="mt-2 max-w-xl text-sm leading-6 text-secondary">
+                    {item.text}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-heading"
+                >
+                  Edit
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}
