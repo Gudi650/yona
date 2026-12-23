@@ -17,12 +17,16 @@ const sections = [
     text: "The five focus areas and their pages.",
     href: "/admin/programs",
   },
-  { title: "Stories", text: "Impact stories, photos, and reports." },
+  {
+    title: "Stories",
+    text: "Impact stories, photos, and reports.",
+    href: "/admin/stories",
+  },
   { title: "Team", text: "Names, roles, and photos." },
   { title: "Impact numbers", text: "The four numbers on Home and Impact." },
 ];
 
-// Dashboard screen. Programs Edit opens the programs list. Other Edit buttons wait.
+// Dashboard screen. Programs and Stories Edit open their lists. Other Edit buttons wait.
 export default function AdminDashboardPage() {
   return (
     <main>
