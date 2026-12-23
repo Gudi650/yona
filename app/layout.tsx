@@ -34,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script src="/admin-image.js?v=1" defer />
         <script src="/admin-file.js?v=2" defer />
         <script src="/impact-count.js?v=7" defer />
+        <script src="/gallery.js?v=1" defer />
         <Header />
         {children}
         <Footer />

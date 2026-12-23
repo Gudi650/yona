@@ -66,22 +66,36 @@ export default function ImpactPage() {
         </div>
       </section>
 
-      {/* 3. Six photos, name under each one */}
+      {/* 3. Six photos. The full set lives on the Gallery page. */}
       <section className="bg-soft">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <h2 className={sectionTitle}>Gallery</h2>
           <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
-            {gallery.map((item, index) => (
+            {gallery.slice(0, 6).map((item, index) => (
               <li key={item.label} data-d={String(index)} className="rise">
-                <img
-                  src={item.photo}
-                  alt={item.label}
-                  className="aspect-[4/5] w-full rounded-xl object-cover"
-                />
-                <p className="mt-3 text-sm text-secondary">{item.label}</p>
+                <button
+                  type="button"
+                  data-gallery=""
+                  data-src={item.photo}
+                  data-label={item.label}
+                  className="w-full text-left"
+                >
+                  <img
+                    src={item.photo}
+                    alt={item.label}
+                    className="aspect-[4/5] w-full rounded-xl object-cover"
+                  />
+                  <p className="mt-3 text-sm text-secondary">{item.label}</p>
+                </button>
               </li>
             ))}
           </ul>
+          <Link
+            href="/gallery"
+            className="mt-10 inline-block text-sm font-medium text-primary hover:text-heading"
+          >
+            See the gallery
+          </Link>
         </div>
       </section>
 
