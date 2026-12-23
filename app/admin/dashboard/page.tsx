@@ -11,7 +11,11 @@ const sectionTitle =
 
 // The parts of the site the admin will edit later, one page at a time.
 const sections = [
-  { title: "Contact", text: "Phone, email, WhatsApp, and Instagram." },
+  {
+    title: "Contact",
+    text: "Phone, email, WhatsApp, Instagram, and office.",
+    href: "/admin/contact",
+  },
   {
     title: "Programs",
     text: "The five focus areas and their pages.",
@@ -34,7 +38,7 @@ const sections = [
   },
 ];
 
-// Dashboard screen. Programs, Stories, Team, and Impact numbers Edit open their lists. Contact Edit waits.
+// Dashboard screen. Each Edit opens its own admin page.
 export default function AdminDashboardPage() {
   return (
     <main>

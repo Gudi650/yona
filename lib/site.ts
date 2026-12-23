@@ -18,7 +18,14 @@ export const site = {
   instagram: "@yonafoundation_tz",
   instagramHref: "https://instagram.com/yonafoundation_tz",
   place: "Tanzania",
+  // Office address for the map. Swap this when the real office is known.
+  office: "Tanzania",
 };
+
+// Google map for the office place. No API key needed.
+export function mapSrc(place: string) {
+  return `https://maps.google.com/maps?q=${encodeURIComponent(place)}&z=6&output=embed`;
+}
 
 // Links in the top menu. The pages they point to come later, one by one.
 export const navLinks = [

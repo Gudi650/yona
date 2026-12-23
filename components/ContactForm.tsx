@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/lib/site";
+import { mapSrc, site } from "@/lib/site";
 
 // The message form. Send does not send anything yet.
 export function ContactForm() {
@@ -101,9 +101,16 @@ export function ContactForm() {
             {site.email}
           </a>
         </p>
-        <p className="mt-6 text-sm text-secondary">
-          Office location to be added.
+        <p className="mt-6 border-t border-line pt-4 text-sm text-secondary">
+          Office: <span className="text-heading">{site.office}</span>
         </p>
+        <iframe
+          title="Office map"
+          src={mapSrc(site.office)}
+          className="mt-4 h-56 w-full rounded-2xl border border-line"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </aside>
     </div>
   );
