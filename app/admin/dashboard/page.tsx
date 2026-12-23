@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Button } from "@/components/Button";
 
 export const metadata: Metadata = {
   title: "Dashboard | YONA Foundation",
@@ -69,11 +70,11 @@ export default function AdminDashboardPage() {
           <p className="mt-5 max-w-md text-secondary">
             Choose what to update on the YONA website.
           </p>
-          <p className="mt-6 text-sm">
-            <Link href="/admin" className="text-primary hover:text-heading">
+          <div className="mt-6">
+            <Button href="/admin" kind="outline">
               Sign out
-            </Link>
-          </p>
+            </Button>
+          </div>
         </div>
       </section>
 
