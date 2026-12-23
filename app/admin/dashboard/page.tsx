@@ -27,10 +27,14 @@ const sections = [
     text: "Names, roles, and photos.",
     href: "/admin/team",
   },
-  { title: "Impact numbers", text: "The four numbers on Home and Impact." },
+  {
+    title: "Impact numbers",
+    text: "The four numbers on Home and Impact.",
+    href: "/admin/numbers",
+  },
 ];
 
-// Dashboard screen. Programs, Stories, and Team Edit open their lists. Other Edit buttons wait.
+// Dashboard screen. Programs, Stories, Team, and Impact numbers Edit open their lists. Contact Edit waits.
 export default function AdminDashboardPage() {
   return (
     <main>

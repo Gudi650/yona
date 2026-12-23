@@ -100,12 +100,17 @@ export function getProgram(slug: string) {
   return programs.find((program) => program.slug === slug);
 }
 
+// slug is the admin URL: /admin/numbers/slug
 export const stats = [
-  { number: "1,240", label: "youth trained" },
-  { number: "18", label: "communities reached" },
-  { number: "32", label: "projects completed" },
-  { number: "14", label: "partners" },
+  { slug: "youth-trained", number: "1,240", label: "youth trained" },
+  { slug: "communities-reached", number: "18", label: "communities reached" },
+  { slug: "projects-completed", number: "32", label: "projects completed" },
+  { slug: "partners", number: "14", label: "partners" },
 ];
+
+export function getStat(slug: string) {
+  return stats.find((stat) => stat.slug === slug);
+}
 
 // Stories. `text` is the short line on Impact. `body` is the story page.
 export const stories = [
