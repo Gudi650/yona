@@ -29,7 +29,7 @@ export function Header() {
           <span className="block font-heading text-2xl font-bold tracking-wide text-primary">
             YONA
           </span>
-          <span className="block text-[10px] font-semibold tracking-[0.18em] text-accent">
+          <span className="hidden block text-[10px] font-semibold tracking-[0.18em] text-accent">
             FOUNDATION
           </span>
         </Link>

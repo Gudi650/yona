@@ -4,7 +4,7 @@ import { stats } from "@/lib/site";
 export function StatNumbers({ className }: { className: string }) {
   return (
     <>
-      <ul id="impact-stats" className={className}>
+      <ul className={`impact-stats ${className}`}>
         {stats.map((stat) => (
           <li key={stat.label} className="border-t border-line pt-6">
             <p
@@ -19,7 +19,6 @@ export function StatNumbers({ className }: { className: string }) {
           </li>
         ))}
       </ul>
-      <script src="/impact-count.js?v=6" defer />
     </>
   );
 }

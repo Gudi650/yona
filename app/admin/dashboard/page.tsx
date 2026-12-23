@@ -23,7 +23,7 @@ const sections = [
   },
   {
     title: "Stories",
-    text: "Impact stories, photos, and reports.",
+    text: "Impact stories and photos.",
     href: "/admin/stories",
   },
   {
@@ -35,6 +35,11 @@ const sections = [
     title: "Impact numbers",
     text: "The four numbers on Home and Impact.",
     href: "/admin/numbers",
+  },
+  {
+    title: "Reports",
+    text: "Name, year, and the file to download.",
+    href: "/admin/reports",
   },
 ];
 

@@ -190,11 +190,20 @@ export const gallery = [
 ];
 
 // Report rows. Download does nothing until the files are ready.
+// slug is the admin URL: /admin/reports/slug
 export const reports = [
-  { name: "Annual report", year: "2025" },
-  { name: "Digital skills brief", year: "2025" },
-  { name: "Community projects update", year: "2026" },
+  { slug: "annual-report", name: "Annual report", year: "2025" },
+  { slug: "digital-skills-brief", name: "Digital skills brief", year: "2025" },
+  {
+    slug: "community-projects-update",
+    name: "Community projects update",
+    year: "2026",
+  },
 ];
+
+export function getReport(slug: string) {
+  return reports.find((report) => report.slug === slug);
+}
 
 export const waysToHelp = [
   {

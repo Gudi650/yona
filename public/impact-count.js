@@ -1,9 +1,13 @@
-// Counts #impact-stats. Keeps going if the page redraws the numbers.
+// Counts the visible impact numbers. Works on Home and Impact, including after a link click.
 (function () {
   var running = false;
 
   function list() {
-    return document.getElementById("impact-stats");
+    var nodes = document.querySelectorAll(".impact-stats");
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].getBoundingClientRect().height > 0) return nodes[i];
+    }
+    return null;
   }
 
   function onScreen(node) {
@@ -14,8 +18,7 @@
     return shown >= box.height * 0.35;
   }
 
-  function write(progress) {
-    var node = list();
+  function write(node, progress) {
     if (!node) return;
     var items = node.querySelectorAll("[data-count]");
     for (var i = 0; i < items.length; i++) {
@@ -46,12 +49,14 @@
         return;
       }
       var t = Math.min((Date.now() - begin) / duration, 1);
-      write(1 - Math.pow(1 - t, 3));
-      if (t >= 1) window.clearInterval(timer);
+      write(fresh, 1 - Math.pow(1 - t, 3));
+      if (t >= 1) {
+        window.clearInterval(timer);
+        running = false;
+      }
     }, 30);
   }
 
-  // Wait until the page has drawn the zeros, then count.
   function arm() {
     window.setTimeout(function () {
       window.setInterval(function () {

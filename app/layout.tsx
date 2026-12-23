@@ -17,7 +17,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "YONA Foundation",
+  title: "YONA",
   description:
     "A youth-centered non-profit in Tanzania. We nurture informed, innovative, and responsible youth.",
 };
@@ -32,6 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script src="/form-live.js?v=1" defer />
         <script src="/menu.js?v=1" defer />
         <script src="/admin-image.js?v=1" defer />
+        <script src="/admin-file.js?v=2" defer />
+        <script src="/impact-count.js?v=7" defer />
         <Header />
         {children}
         <Footer />
