@@ -41,6 +41,11 @@ const sections = [
     text: "Name, year, and the file to download.",
     href: "/admin/reports",
   },
+  {
+    title: "Gallery",
+    text: "Photo names and pictures.",
+    href: "/admin/gallery",
+  },
 ];
 
 // Dashboard screen. Each Edit opens its own admin page.

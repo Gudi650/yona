@@ -157,53 +157,67 @@ export function getStory(slug: string) {
 }
 
 // Photos. The first six also show on Impact. Swap a link when you have your own picture.
+// slug is the admin URL: /admin/gallery/slug
 export const gallery = [
   {
+    slug: "digital-lab",
     label: "Digital lab",
     photo:
       "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1400&q=80",
   },
   {
+    slug: "training-room",
     label: "Training room",
     photo:
       "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=80",
   },
   {
+    slug: "youth-circle",
     label: "Youth circle",
     photo:
       "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1400&q=80",
   },
   {
+    slug: "group-work",
     label: "Group work",
     photo:
       "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80",
   },
   {
+    slug: "market-day",
     label: "Market day",
     photo:
       "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&fit=crop&w=1400&q=80",
   },
   {
+    slug: "new-trees",
     label: "New trees",
     photo:
       "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1400&q=80",
   },
   {
+    slug: "mentors",
     label: "Mentors",
     photo:
       "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80",
   },
   {
+    slug: "workshop",
     label: "Workshop",
     photo:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
   },
   {
+    slug: "community-day",
     label: "Community day",
     photo:
       "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1400&q=80",
   },
 ];
+
+export function getGalleryPhoto(slug: string) {
+  return gallery.find((item) => item.slug === slug);
+}
 
 // Report rows. Download does nothing until the files are ready.
 // slug is the admin URL: /admin/reports/slug
