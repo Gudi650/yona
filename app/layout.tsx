@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
+import { getContact } from "@/lib/contact";
 
 // Space Grotesk is for headings. Inter is for everything else.
 const inter = Inter({
@@ -22,7 +23,9 @@ export const metadata: Metadata = {
     "A youth-centered non-profit in Tanzania. We nurture informed, innovative, and responsible youth.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const contact = await getContact();
+
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="min-h-full font-sans text-body antialiased">
@@ -37,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script src="/gallery.js?v=1" defer />
         <Header />
         {children}
-        <Footer />
+        <Footer contact={contact} />
         <BackToTop />
       </body>
     </html>

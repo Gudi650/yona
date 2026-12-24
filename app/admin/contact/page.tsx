@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { mapSrc, site } from "@/lib/site";
+import { saveContact } from "@/app/admin/contact/actions";
+import { getContact } from "@/lib/contact";
+import { mapSrc } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact | Admin | YONA Foundation",
@@ -16,8 +18,17 @@ const sectionTitle =
 const line =
   "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
-// Edit screen only. Save does not store the details yet.
-export default function AdminContactPage() {
+type AdminContactPageProps = {
+  searchParams: Promise<{ error?: string; saved?: string }>;
+};
+
+// Edit screen. Save stores the details in the database.
+export default async function AdminContactPage({
+  searchParams,
+}: AdminContactPageProps) {
+  const contact = await getContact();
+  const { error, saved } = await searchParams;
+
   return (
     <main>
       <section className="bg-soft">
@@ -46,24 +57,40 @@ export default function AdminContactPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-2xl px-6 py-16">
-          <form className="rise">
+          <form action={saveContact} className="rise">
             <label className="block text-sm text-secondary">
               Phone
-              <input type="text" defaultValue={site.phone} className={line} />
+              <input
+                type="text"
+                name="phone"
+                defaultValue={contact.phone}
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Email
-              <input type="email" defaultValue={site.email} className={line} />
+              <input
+                type="email"
+                name="email"
+                defaultValue={contact.email}
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               WhatsApp
-              <input type="text" defaultValue={site.phone} className={line} />
+              <input
+                type="text"
+                name="whatsapp"
+                defaultValue={contact.whatsapp}
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Instagram
               <input
                 type="text"
-                defaultValue={site.instagram}
+                name="instagram"
+                defaultValue={contact.instagram}
                 className={line}
               />
             </label>
@@ -71,7 +98,8 @@ export default function AdminContactPage() {
               Office place
               <input
                 type="text"
-                defaultValue={site.office}
+                name="office"
+                defaultValue={contact.office}
                 placeholder="Office address"
                 className={line}
               />
@@ -80,14 +108,20 @@ export default function AdminContactPage() {
               <p className="text-sm text-secondary">Map</p>
               <iframe
                 title="Office map"
-                src={mapSrc(site.office)}
+                src={mapSrc(contact.office)}
                 className="mt-2 h-72 w-full rounded-2xl border border-line"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+            {error === "missing" ? (
+              <p className="mt-6 text-sm text-heading">Please fill in every field.</p>
+            ) : null}
+            {saved ? (
+              <p className="mt-6 text-sm text-heading">Saved.</p>
+            ) : null}
             <button
-              type="button"
+              type="submit"
               className="mt-8 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
             >
               Save

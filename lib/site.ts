@@ -27,6 +27,22 @@ export function mapSrc(place: string) {
   return `https://maps.google.com/maps?q=${encodeURIComponent(place)}&z=6&output=embed`;
 }
 
+export function phoneHref(phone: string) {
+  return `tel:${phone.replace(/\s/g, "")}`;
+}
+
+export function whatsappHref(phone: string) {
+  return `https://wa.me/${phone.replace(/\D/g, "")}`;
+}
+
+export function emailHref(email: string) {
+  return `mailto:${email}`;
+}
+
+export function instagramHref(handle: string) {
+  return `https://instagram.com/${handle.replace(/^@/, "")}`;
+}
+
 // Links in the top menu. The pages they point to come later, one by one.
 export const navLinks = [
   { label: "About", href: "/about" },

@@ -1,10 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { mapSrc, site } from "@/lib/site";
+import type { Contact } from "@/lib/contact";
+import {
+  emailHref,
+  instagramHref,
+  mapSrc,
+  phoneHref,
+  whatsappHref,
+} from "@/lib/site";
 
 // The message form. Send does not send anything yet.
-export function ContactForm() {
+export function ContactForm({ contact }: { contact: Contact }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -74,39 +81,45 @@ export function ContactForm() {
         </p>
         <p className="mt-8 border-t border-line pt-4 text-sm text-secondary">
           Phone:{" "}
-          <a href={site.phoneHref} className="text-heading hover:text-primary">
-            {site.phone}
+          <a
+            href={phoneHref(contact.phone)}
+            className="text-heading hover:text-primary"
+          >
+            {contact.phone}
           </a>
         </p>
         <p className="mt-4 border-t border-line pt-4 text-sm text-secondary">
           WhatsApp:{" "}
           <a
-            href={site.whatsappHref}
+            href={whatsappHref(contact.whatsapp)}
             className="text-heading hover:text-primary"
           >
-            {site.phone}
+            {contact.whatsapp}
           </a>
         </p>
         <p className="mt-4 border-t border-line pt-4 text-sm text-secondary">
           Instagram:{" "}
           <a
-            href={site.instagramHref}
+            href={instagramHref(contact.instagram)}
             className="text-heading hover:text-primary"
           >
-            {site.instagram}
+            {contact.instagram}
           </a>
         </p>
         <p className="mt-4 border-t border-line pt-4 text-sm">
-          <a href={site.emailHref} className="text-heading hover:text-primary">
-            {site.email}
+          <a
+            href={emailHref(contact.email)}
+            className="text-heading hover:text-primary"
+          >
+            {contact.email}
           </a>
         </p>
         <p className="mt-6 border-t border-line pt-4 text-sm text-secondary">
-          Office: <span className="text-heading">{site.office}</span>
+          Office: <span className="text-heading">{contact.office}</span>
         </p>
         <iframe
           title="Office map"
-          src={mapSrc(site.office)}
+          src={mapSrc(contact.office)}
           className="mt-4 h-56 w-full rounded-2xl border border-line"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

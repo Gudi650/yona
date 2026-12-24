@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RegisterForm } from "@/components/RegisterForm";
+import { getContact } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Join a program | YONA Foundation",
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-export default function RegisterPage() {
+export default async function RegisterPage() {
+  const contact = await getContact();
+
   return (
     <main>
       <section className="bg-soft">
@@ -35,7 +38,7 @@ export default function RegisterPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <RegisterForm />
+          <RegisterForm contact={contact} />
         </div>
       </section>
     </main>

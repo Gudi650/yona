@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { site, volunteerWays } from "@/lib/site";
+import type { Contact } from "@/lib/contact";
+import { emailHref, phoneHref, volunteerWays } from "@/lib/site";
 
 // The application form. Submit does not send anything yet.
-export function VolunteerForm() {
+export function VolunteerForm({ contact }: { contact: Contact }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -141,13 +142,19 @@ export function VolunteerForm() {
         </p>
         <p className="mt-8 border-t border-line pt-4 text-sm text-secondary">
           Phone:{" "}
-          <a href={site.phoneHref} className="text-heading hover:text-primary">
-            {site.phone}
+          <a
+            href={phoneHref(contact.phone)}
+            className="text-heading hover:text-primary"
+          >
+            {contact.phone}
           </a>
         </p>
         <p className="mt-4 border-t border-line pt-4 text-sm">
-          <a href={site.emailHref} className="text-heading hover:text-primary">
-            {site.email}
+          <a
+            href={emailHref(contact.email)}
+            className="text-heading hover:text-primary"
+          >
+            {contact.email}
           </a>
         </p>
       </aside>

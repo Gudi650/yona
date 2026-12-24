@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { partnerWays, site } from "@/lib/site";
+import type { Contact } from "@/lib/contact";
+import { emailHref, partnerWays, phoneHref } from "@/lib/site";
 
 // The inquiry form. Send does not send anything yet.
-export function PartnerForm() {
+export function PartnerForm({ contact }: { contact: Contact }) {
   const [organization, setOrganization] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -141,13 +142,19 @@ export function PartnerForm() {
         </p>
         <p className="mt-8 border-t border-line pt-4 text-sm text-secondary">
           Phone:{" "}
-          <a href={site.phoneHref} className="text-heading hover:text-primary">
-            {site.phone}
+          <a
+            href={phoneHref(contact.phone)}
+            className="text-heading hover:text-primary"
+          >
+            {contact.phone}
           </a>
         </p>
         <p className="mt-4 border-t border-line pt-4 text-sm">
-          <a href={site.emailHref} className="text-heading hover:text-primary">
-            {site.email}
+          <a
+            href={emailHref(contact.email)}
+            className="text-heading hover:text-primary"
+          >
+            {contact.email}
           </a>
         </p>
       </aside>

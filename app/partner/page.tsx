@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PartnerForm } from "@/components/PartnerForm";
+import { getContact } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Partner with us | YONA Foundation",
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-export default function PartnerPage() {
+export default async function PartnerPage() {
+  const contact = await getContact();
+
   return (
     <main>
       <section className="bg-soft">
@@ -35,7 +38,7 @@ export default function PartnerPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <PartnerForm />
+          <PartnerForm contact={contact} />
         </div>
       </section>
     </main>

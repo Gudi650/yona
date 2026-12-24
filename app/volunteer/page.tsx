@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { VolunteerForm } from "@/components/VolunteerForm";
+import { getContact } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Volunteer | YONA Foundation",
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-export default function VolunteerPage() {
+export default async function VolunteerPage() {
+  const contact = await getContact();
+
   return (
     <main>
       <section className="bg-soft">
@@ -36,7 +39,7 @@ export default function VolunteerPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <VolunteerForm />
+          <VolunteerForm contact={contact} />
         </div>
       </section>
     </main>

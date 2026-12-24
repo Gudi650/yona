@@ -1,9 +1,18 @@
 import Link from "next/link";
-import { navLinks, site, takePartLinks } from "@/lib/site";
+import type { Contact } from "@/lib/contact";
+import {
+  emailHref,
+  instagramHref,
+  navLinks,
+  phoneHref,
+  site,
+  takePartLinks,
+  whatsappHref,
+} from "@/lib/site";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 
 // The dark bar at the bottom of every page.
-export function Footer() {
+export function Footer({ contact }: { contact: Contact }) {
   return (
     <footer className="bg-footer text-footer-text">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -29,16 +38,20 @@ export function Footer() {
           </p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <a href={site.phoneHref}>Phone {site.phone}</a>
+              <a href={phoneHref(contact.phone)}>Phone {contact.phone}</a>
             </li>
             <li>
-              <a href={site.whatsappHref}>WhatsApp {site.phone}</a>
+              <a href={whatsappHref(contact.whatsapp)}>
+                WhatsApp {contact.whatsapp}
+              </a>
             </li>
             <li>
-              <a href={site.emailHref}>{site.email}</a>
+              <a href={emailHref(contact.email)}>{contact.email}</a>
             </li>
             <li>
-              <a href={site.instagramHref}>Instagram {site.instagram}</a>
+              <a href={instagramHref(contact.instagram)}>
+                Instagram {contact.instagram}
+              </a>
             </li>
             <li>{site.place}</li>
           </ul>
