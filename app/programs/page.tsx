@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { focusAreas } from "@/lib/site";
+import { focusAreasFrom, getPrograms } from "@/lib/programs";
 
 export const metadata: Metadata = {
   title: "Programs | YONA Foundation",
@@ -12,7 +12,9 @@ export const metadata: Metadata = {
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-export default function ProgramsPage() {
+export default async function ProgramsPage() {
+  const focusAreas = focusAreasFrom(await getPrograms());
+
   return (
     <main>
       {/* 1. Intro */}

@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProgram, programs } from "@/lib/site";
+import { saveProgram } from "@/app/admin/programs/actions";
+import { getProgram, getPrograms } from "@/lib/programs";
 
 type AdminProgramPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ error?: string; saved?: string }>;
 };
 
 // This page needs the program name from the URL before it can render.
 export const instant = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const programs = await getPrograms();
+  if (!programs.length) return [{ slug: "digital-education" }];
   return programs.map((program) => ({ slug: program.slug }));
 }
 
@@ -18,7 +22,7 @@ export async function generateMetadata({
   params,
 }: AdminProgramPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const program = getProgram(slug);
+  const program = await getProgram(slug);
 
   if (!program) {
     return { title: "Program | Admin | YONA Foundation" };
@@ -36,12 +40,14 @@ const sectionTitle =
 const line =
   "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
-// Edit screen only. Save does not store the words yet.
+// Edit screen. Save stores the words in the database.
 export default async function AdminProgramPage({
   params,
+  searchParams,
 }: AdminProgramPageProps) {
   const { slug } = await params;
-  const program = getProgram(slug);
+  const { error, saved } = await searchParams;
+  const program = await getProgram(slug);
 
   if (!program) {
     notFound();
@@ -79,11 +85,13 @@ export default async function AdminProgramPage({
 
       <section className="bg-white">
         <div className="mx-auto max-w-2xl px-6 py-16">
-          <form className="rise">
+          <form action={saveProgram} className="rise">
+            <input type="hidden" name="slug" value={program.slug} />
             <label className="block text-sm text-secondary">
               Title
               <input
                 type="text"
+                name="title"
                 defaultValue={program.title}
                 className={line}
               />
@@ -92,32 +100,44 @@ export default async function AdminProgramPage({
               Short sentence
               <input
                 type="text"
+                name="text"
                 defaultValue={program.text}
                 className={line}
               />
             </label>
             <p className="mt-8 text-sm text-secondary">What this work supports</p>
-            {program.supports.map((item) => (
+            {program.supports.map((item, index) => (
               <input
-                key={item}
+                key={`${program.slug}-${index}`}
                 type="text"
+                name="supports"
                 defaultValue={item}
                 className={line}
               />
             ))}
             <label className="mt-8 block text-sm text-secondary">
               Who it is for
-              <input type="text" defaultValue={program.who} className={line} />
+              <input
+                type="text"
+                name="who"
+                defaultValue={program.who}
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               How it happens
-              <input type="text" defaultValue={program.how} className={line} />
+              <input
+                type="text"
+                name="how"
+                defaultValue={program.how}
+                className={line}
+              />
             </label>
             <div className="mt-8" data-image="">
               <p className="text-sm text-secondary">Image</p>
               <img
                 data-preview=""
-                src="/images/classroom.jpg"
+                src={program.photo}
                 alt="Current program photo"
                 className="mt-2 aspect-[8/5] w-full rounded-2xl object-cover"
               />
@@ -150,8 +170,14 @@ export default async function AdminProgramPage({
                 </button>
               </div>
             </div>
+            {error === "missing" ? (
+              <p className="mt-6 text-sm text-heading">Please fill in every field.</p>
+            ) : null}
+            {saved ? (
+              <p className="mt-6 text-sm text-heading">Saved.</p>
+            ) : null}
             <button
-              type="button"
+              type="submit"
               className="mt-8 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
             >
               Save

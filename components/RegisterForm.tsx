@@ -2,10 +2,17 @@
 
 import { useState } from "react";
 import type { Contact } from "@/lib/contact";
-import { emailHref, phoneHref, programs } from "@/lib/site";
+import type { Program } from "@/lib/programs";
+import { emailHref, phoneHref } from "@/lib/site";
 
 // The register form. Register does not send anything yet.
-export function RegisterForm({ contact }: { contact: Contact }) {
+export function RegisterForm({
+  contact,
+  programs,
+}: {
+  contact: Contact;
+  programs: Program[];
+}) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");

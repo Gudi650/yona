@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProgram, programs } from "@/lib/site";
+import { removeProgram } from "@/app/admin/programs/actions";
+import { getProgram, getPrograms } from "@/lib/programs";
 
 type RemoveProgramPageProps = {
   params: Promise<{ slug: string }>;
@@ -10,7 +11,9 @@ type RemoveProgramPageProps = {
 // This page needs the program name from the URL before it can render.
 export const instant = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const programs = await getPrograms();
+  if (!programs.length) return [{ slug: "digital-education" }];
   return programs.map((program) => ({ slug: program.slug }));
 }
 
@@ -18,7 +21,7 @@ export async function generateMetadata({
   params,
 }: RemoveProgramPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const program = getProgram(slug);
+  const program = await getProgram(slug);
 
   if (!program) {
     return { title: "Remove program | Admin | YONA Foundation" };
@@ -33,12 +36,12 @@ export async function generateMetadata({
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-// Confirm screen only. Remove does not delete the program yet.
+// Confirm screen. Remove deletes the program from the database.
 export default async function RemoveProgramPage({
   params,
 }: RemoveProgramPageProps) {
   const { slug } = await params;
-  const program = getProgram(slug);
+  const program = await getProgram(slug);
 
   if (!program) {
     notFound();
@@ -74,12 +77,15 @@ export default async function RemoveProgramPage({
 
       <section className="bg-white">
         <div className="rise mx-auto flex max-w-2xl flex-wrap items-center gap-5 px-6 py-16">
-          <button
-            type="button"
-            className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
-          >
-            Remove
-          </button>
+          <form action={removeProgram}>
+            <input type="hidden" name="slug" value={program.slug} />
+            <button
+              type="submit"
+              className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
+            >
+              Remove
+            </button>
+          </form>
           <Link
             href="/admin/programs"
             className="text-sm text-secondary hover:text-heading"

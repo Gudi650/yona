@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { focusAreas, waysToHelp } from "@/lib/site";
+import { waysToHelp } from "@/lib/site";
+import { focusAreasFrom, getPrograms } from "@/lib/programs";
 import { Button } from "@/components/Button";
 import { StatNumbers } from "@/components/StatNumbers";
 
@@ -7,12 +8,14 @@ import { StatNumbers } from "@/components/StatNumbers";
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const programs = await getPrograms();
+
   return (
     <main>
       <Hero />
       <WhoWeAre />
-      <WhatWeDo />
+      <WhatWeDo programs={programs} />
       <Impact />
       <GetInvolved />
     </main>
@@ -153,7 +156,13 @@ function WhoWeAre() {
   );
 }
 
-function WhatWeDo() {
+function WhatWeDo({
+  programs,
+}: {
+  programs: Awaited<ReturnType<typeof getPrograms>>;
+}) {
+  const focusAreas = focusAreasFrom(programs);
+
   return (
     <section className="bg-soft">
       <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-6 py-20 lg:grid-cols-[36rem_1fr] lg:grid-rows-[auto_1fr]">

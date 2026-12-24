@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/Button";
-import { getProgram, programs } from "@/lib/site";
+import { getProgram, getPrograms } from "@/lib/programs";
 
 type ProgramPageProps = {
   params: Promise<{ slug: string }>;
@@ -11,8 +11,10 @@ type ProgramPageProps = {
 // This page needs the program name from the URL before it can render.
 export const instant = false;
 
-// Builds one page per program in lib/site.ts.
-export function generateStaticParams() {
+// Builds one page per program in the database.
+export async function generateStaticParams() {
+  const programs = await getPrograms();
+  if (!programs.length) return [{ slug: "digital-education" }];
   return programs.map((program) => ({ slug: program.slug }));
 }
 
@@ -20,7 +22,7 @@ export async function generateMetadata({
   params,
 }: ProgramPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const program = getProgram(slug);
+  const program = await getProgram(slug);
 
   if (!program) {
     return { title: "Program | YONA Foundation" };
@@ -34,7 +36,8 @@ export async function generateMetadata({
 
 export default async function ProgramPage({ params }: ProgramPageProps) {
   const { slug } = await params;
-  const program = getProgram(slug);
+  const programs = await getPrograms();
+  const program = programs.find((item) => item.slug === slug);
 
   if (!program) {
     notFound();
@@ -76,7 +79,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
               </p>
             </div>
             <img
-              src="/images/classroom.jpg"
+              src={program.photo}
               alt="Young people in a training session"
               className="rise aspect-[8/5] w-full rounded-2xl object-cover"
               data-d="1"

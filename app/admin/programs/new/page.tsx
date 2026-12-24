@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { addProgram } from "@/app/admin/programs/actions";
 
 export const metadata: Metadata = {
   title: "Add program | Admin | YONA Foundation",
@@ -14,8 +15,16 @@ const sectionTitle =
 const line =
   "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
-// Add screen only. Save does not store a new program yet.
-export default function AdminNewProgramPage() {
+type AdminNewProgramPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+// Add screen. Save stores a new program in the database.
+export default async function AdminNewProgramPage({
+  searchParams,
+}: AdminNewProgramPageProps) {
+  const { error } = await searchParams;
+
   return (
     <main>
       <section className="bg-soft">
@@ -48,11 +57,12 @@ export default function AdminNewProgramPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-2xl px-6 py-16">
-          <form className="rise">
+          <form action={addProgram} className="rise">
             <label className="block text-sm text-secondary">
               Title
               <input
                 type="text"
+                name="title"
                 placeholder="Program title"
                 className={line}
               />
@@ -61,6 +71,7 @@ export default function AdminNewProgramPage() {
               Short sentence
               <input
                 type="text"
+                name="text"
                 placeholder="One short sentence"
                 className={line}
               />
@@ -68,6 +79,7 @@ export default function AdminNewProgramPage() {
             <p className="mt-8 text-sm text-secondary">What this work supports</p>
             <input
               type="text"
+              name="supports"
               placeholder="One line this work supports"
               className={line}
             />
@@ -75,6 +87,7 @@ export default function AdminNewProgramPage() {
               Who it is for
               <input
                 type="text"
+                name="who"
                 placeholder="Who this program is for"
                 className={line}
               />
@@ -83,6 +96,7 @@ export default function AdminNewProgramPage() {
               How it happens
               <input
                 type="text"
+                name="how"
                 placeholder="How the work happens"
                 className={line}
               />
@@ -123,8 +137,11 @@ export default function AdminNewProgramPage() {
                 </button>
               </div>
             </div>
+            {error === "missing" ? (
+              <p className="mt-6 text-sm text-heading">Please fill in every field.</p>
+            ) : null}
             <button
-              type="button"
+              type="submit"
               className="mt-8 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
             >
               Save
