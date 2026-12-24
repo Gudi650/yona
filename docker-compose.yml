@@ -1,0 +1,13 @@
+# Local PostgreSQL for YONA. Data stays on this computer, in ./data/postgres.
+# Port 5433 is used because 5432 is already taken on this PC.
+services:
+  db:
+    image: postgres:latest
+    container_name: yona-postgres
+    ports:
+      - "5433:5432"
+    env_file:
+      - .env.db
+    volumes:
+      - ./data/postgres:/var/lib/postgresql
+    restart: unless-stopped
