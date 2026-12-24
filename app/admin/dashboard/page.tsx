@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@/components/Button";
+import { signOut } from "@/app/admin/actions";
 
 export const metadata: Metadata = {
   title: "Dashboard | YONA Foundation",
   description: "Choose what to update on the YONA Foundation website.",
 };
+
+// This page waits for the session check in the admin layout.
+export const instant = false;
 
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
@@ -70,11 +73,14 @@ export default function AdminDashboardPage() {
           <p className="mt-5 max-w-md text-secondary">
             Choose what to update on the YONA website.
           </p>
-          <div className="mt-6">
-            <Button href="/admin" kind="outline">
+          <form action={signOut} className="mt-6">
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center rounded-full border border-primary bg-white px-5 py-2.5 text-sm font-medium text-primary hover:bg-soft"
+            >
               Sign out
-            </Button>
-          </div>
+            </button>
+          </form>
         </div>
       </section>
 

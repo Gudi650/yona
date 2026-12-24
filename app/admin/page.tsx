@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { signIn } from "@/app/admin/actions";
 
 export const metadata: Metadata = {
   title: "Sign in | YONA Foundation",
   description: "Sign in to update the YONA Foundation website.",
 };
+
+// This page reads the error message from the URL.
+export const instant = false;
 
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
@@ -12,8 +16,22 @@ const sectionTitle =
 const line =
   "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
-// Sign-in screen only. It does not check a password yet.
-export default function AdminLoginPage() {
+const errors: Record<string, string> = {
+  missing: "Please fill in email and password.",
+  wrong: "Email or password is wrong.",
+};
+
+type AdminLoginPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+// Sign-in screen. The form checks the email and password.
+export default async function AdminLoginPage({
+  searchParams,
+}: AdminLoginPageProps) {
+  const { error } = await searchParams;
+  const message = error ? errors[error] : "";
+
   return (
     <main>
       <section className="bg-soft">
@@ -34,11 +52,12 @@ export default function AdminLoginPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-md px-6 py-16">
-          <form className="rise">
+          <form action={signIn} className="rise">
             <label className="block text-sm text-secondary">
               Email
               <input
                 type="email"
+                name="email"
                 placeholder="hello@yonafoundation.or.tz"
                 className={line}
               />
@@ -47,12 +66,16 @@ export default function AdminLoginPage() {
               Password
               <input
                 type="password"
+                name="password"
                 placeholder="Your password"
                 className={line}
               />
             </label>
+            {message ? (
+              <p className="mt-6 text-sm text-heading">{message}</p>
+            ) : null}
             <button
-              type="button"
+              type="submit"
               className="mt-8 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
             >
               Sign in

@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description: "Update the five focus areas.",
 };
 
+export const instant = false;
+
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 

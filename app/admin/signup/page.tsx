@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { signUp } from "@/app/admin/actions";
 
 export const metadata: Metadata = {
   title: "Sign up | YONA Foundation",
   description: "Create an account to update the YONA Foundation website.",
 };
+
+// This page reads the error message from the URL.
+export const instant = false;
 
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
@@ -12,8 +16,24 @@ const sectionTitle =
 const line =
   "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
-// Sign-up screen only. It does not save an account yet.
-export default function AdminSignupPage() {
+const errors: Record<string, string> = {
+  missing: "Please fill in every field.",
+  short: "Password must be at least 8 characters.",
+  match: "The two passwords do not match.",
+  taken: "That email already has an account.",
+};
+
+type AdminSignupPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+// Sign-up screen. The form saves a new admin account.
+export default async function AdminSignupPage({
+  searchParams,
+}: AdminSignupPageProps) {
+  const { error } = await searchParams;
+  const message = error ? errors[error] : "";
+
   return (
     <main>
       <section className="bg-soft">
@@ -38,11 +58,12 @@ export default function AdminSignupPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-md px-6 py-16">
-          <form className="rise">
+          <form action={signUp} className="rise">
             <label className="block text-sm text-secondary">
               Name
               <input
                 type="text"
+                name="name"
                 placeholder="Your name"
                 className={line}
               />
@@ -51,6 +72,7 @@ export default function AdminSignupPage() {
               Email
               <input
                 type="email"
+                name="email"
                 placeholder="hello@yonafoundation.or.tz"
                 className={line}
               />
@@ -59,6 +81,7 @@ export default function AdminSignupPage() {
               Password
               <input
                 type="password"
+                name="password"
                 placeholder="Your password"
                 className={line}
               />
@@ -67,12 +90,16 @@ export default function AdminSignupPage() {
               Confirm password
               <input
                 type="password"
+                name="confirm"
                 placeholder="Type the password again"
                 className={line}
               />
             </label>
+            {message ? (
+              <p className="mt-6 text-sm text-heading">{message}</p>
+            ) : null}
             <button
-              type="button"
+              type="submit"
               className="mt-8 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
             >
               Sign up

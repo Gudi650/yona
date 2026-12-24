@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   description: "Add a new focus area.",
 };
 
+export const instant = false;
+
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 

@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description: "Update phone, email, WhatsApp, Instagram, and office.",
 };
 
+// This page waits for the session check in the admin layout.
+export const instant = false;
+
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
