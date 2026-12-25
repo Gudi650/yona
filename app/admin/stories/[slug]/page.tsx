@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getStory, stories } from "@/lib/site";
+import { saveStory } from "@/app/admin/stories/actions";
+import { getStories, getStory } from "@/lib/stories";
 
 type AdminStoryPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ error?: string; saved?: string }>;
 };
 
 // This page needs the story name from the URL before it can render.
 export const instant = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const stories = await getStories();
+  if (!stories.length) return [{ slug: "saturday-at-the-laptop" }];
   return stories.map((story) => ({ slug: story.slug }));
 }
 
@@ -18,7 +22,7 @@ export async function generateMetadata({
   params,
 }: AdminStoryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const story = getStory(slug);
+  const story = await getStory(slug);
 
   if (!story) {
     return { title: "Story | Admin | YONA Foundation" };
@@ -36,10 +40,14 @@ const sectionTitle =
 const line =
   "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
-// Edit screen only. Save does not store the words yet.
-export default async function AdminStoryPage({ params }: AdminStoryPageProps) {
+// Edit screen. Save stores the words in the database.
+export default async function AdminStoryPage({
+  params,
+  searchParams,
+}: AdminStoryPageProps) {
   const { slug } = await params;
-  const story = getStory(slug);
+  const { error, saved } = await searchParams;
+  const story = await getStory(slug);
 
   if (!story) {
     notFound();
@@ -75,19 +83,31 @@ export default async function AdminStoryPage({ params }: AdminStoryPageProps) {
 
       <section className="bg-white">
         <div className="mx-auto max-w-2xl px-6 py-16">
-          <form className="rise">
+          <form action={saveStory} className="rise">
+            <input type="hidden" name="slug" value={story.slug} />
             <label className="block text-sm text-secondary">
               Title
-              <input type="text" defaultValue={story.title} className={line} />
+              <input
+                type="text"
+                name="title"
+                defaultValue={story.title}
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Date
-              <input type="text" defaultValue={story.date} className={line} />
+              <input
+                type="text"
+                name="date"
+                defaultValue={story.date}
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Place
               <input
                 type="text"
+                name="place"
                 defaultValue={story.place ?? ""}
                 placeholder="Place, if there is one"
                 className={line}
@@ -95,11 +115,17 @@ export default async function AdminStoryPage({ params }: AdminStoryPageProps) {
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Short sentence
-              <input type="text" defaultValue={story.text} className={line} />
+              <input
+                type="text"
+                name="text"
+                defaultValue={story.text}
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Story text
               <textarea
+                name="body"
                 defaultValue={story.body}
                 rows={5}
                 className={line}
@@ -142,8 +168,14 @@ export default async function AdminStoryPage({ params }: AdminStoryPageProps) {
                 </button>
               </div>
             </div>
+            {error === "missing" ? (
+              <p className="mt-6 text-sm text-heading">Please fill in every field.</p>
+            ) : null}
+            {saved ? (
+              <p className="mt-6 text-sm text-heading">Saved.</p>
+            ) : null}
             <button
-              type="button"
+              type="submit"
               className="mt-8 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
             >
               Save

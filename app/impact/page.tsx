@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { StatNumbers } from "@/components/StatNumbers";
-import { gallery, reports, stories } from "@/lib/site";
+import { gallery, reports } from "@/lib/site";
+import { getStories } from "@/lib/stories";
 
 export const metadata: Metadata = {
   title: "Impact | YONA Foundation",
@@ -12,7 +13,9 @@ export const metadata: Metadata = {
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-export default function ImpactPage() {
+export default async function ImpactPage() {
+  const stories = await getStories();
+
   return (
     <main>
       {/* 1. Heading and the four numbers */}

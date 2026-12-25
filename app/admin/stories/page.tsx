@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { stories } from "@/lib/site";
+import { getStories } from "@/lib/stories";
 
 export const metadata: Metadata = {
   title: "Stories | Admin | YONA Foundation",
@@ -13,8 +13,10 @@ export const instant = false;
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-// List of stories the admin can open. Saving comes later.
-export default function AdminStoriesPage() {
+// List of stories the admin can open, add, or remove.
+export default async function AdminStoriesPage() {
+  const stories = await getStories();
+
   return (
     <main>
       <section className="bg-soft">

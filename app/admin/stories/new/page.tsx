@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { addStory } from "@/app/admin/stories/actions";
 
 export const metadata: Metadata = {
   title: "Add story | Admin | YONA Foundation",
@@ -14,8 +15,16 @@ const sectionTitle =
 const line =
   "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
-// Add screen only. Save does not store a new story yet.
-export default function AdminNewStoryPage() {
+type AdminNewStoryPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+// Add screen. Save stores a new story in the database.
+export default async function AdminNewStoryPage({
+  searchParams,
+}: AdminNewStoryPageProps) {
+  const { error } = await searchParams;
+
   return (
     <main>
       <section className="bg-soft">
@@ -46,19 +55,30 @@ export default function AdminNewStoryPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-2xl px-6 py-16">
-          <form className="rise">
+          <form action={addStory} className="rise">
             <label className="block text-sm text-secondary">
               Title
-              <input type="text" placeholder="Story title" className={line} />
+              <input
+                type="text"
+                name="title"
+                placeholder="Story title"
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Date
-              <input type="text" placeholder="12 Mar 2026" className={line} />
+              <input
+                type="text"
+                name="date"
+                placeholder="12 Mar 2026"
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Place
               <input
                 type="text"
+                name="place"
                 placeholder="Place, if there is one"
                 className={line}
               />
@@ -67,6 +87,7 @@ export default function AdminNewStoryPage() {
               Short sentence
               <input
                 type="text"
+                name="text"
                 placeholder="One short sentence"
                 className={line}
               />
@@ -74,6 +95,7 @@ export default function AdminNewStoryPage() {
             <label className="mt-8 block text-sm text-secondary">
               Story text
               <textarea
+                name="body"
                 placeholder="The story on its page"
                 rows={5}
                 className={line}
@@ -115,8 +137,11 @@ export default function AdminNewStoryPage() {
                 </button>
               </div>
             </div>
+            {error === "missing" ? (
+              <p className="mt-6 text-sm text-heading">Please fill in every field.</p>
+            ) : null}
             <button
-              type="button"
+              type="submit"
               className="mt-8 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
             >
               Save

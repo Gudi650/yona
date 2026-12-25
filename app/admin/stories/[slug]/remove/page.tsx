@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getStory, stories } from "@/lib/site";
+import { removeStory } from "@/app/admin/stories/actions";
+import { getStories, getStory } from "@/lib/stories";
 
 type RemoveStoryPageProps = {
   params: Promise<{ slug: string }>;
@@ -10,7 +11,9 @@ type RemoveStoryPageProps = {
 // This page needs the story name from the URL before it can render.
 export const instant = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const stories = await getStories();
+  if (!stories.length) return [{ slug: "saturday-at-the-laptop" }];
   return stories.map((story) => ({ slug: story.slug }));
 }
 
@@ -18,7 +21,7 @@ export async function generateMetadata({
   params,
 }: RemoveStoryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const story = getStory(slug);
+  const story = await getStory(slug);
 
   if (!story) {
     return { title: "Remove story | Admin | YONA Foundation" };
@@ -33,12 +36,12 @@ export async function generateMetadata({
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-// Confirm screen only. Remove does not delete the story yet.
+// Confirm screen. Remove deletes the story from the database.
 export default async function RemoveStoryPage({
   params,
 }: RemoveStoryPageProps) {
   const { slug } = await params;
-  const story = getStory(slug);
+  const story = await getStory(slug);
 
   if (!story) {
     notFound();
@@ -74,12 +77,15 @@ export default async function RemoveStoryPage({
 
       <section className="bg-white">
         <div className="rise mx-auto flex max-w-2xl flex-wrap items-center gap-5 px-6 py-16">
-          <button
-            type="button"
-            className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
-          >
-            Remove
-          </button>
+          <form action={removeStory}>
+            <input type="hidden" name="slug" value={story.slug} />
+            <button
+              type="submit"
+              className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
+            >
+              Remove
+            </button>
+          </form>
           <Link
             href="/admin/stories"
             className="text-sm text-secondary hover:text-heading"

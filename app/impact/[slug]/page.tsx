@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getStory, stories } from "@/lib/site";
+import { getStories, getStory } from "@/lib/stories";
 
 type StoryPageProps = {
   params: Promise<{ slug: string }>;
@@ -10,8 +10,10 @@ type StoryPageProps = {
 // This page needs the story name from the URL before it can render.
 export const instant = false;
 
-// Builds one page per story in lib/site.ts.
-export function generateStaticParams() {
+// Builds one page per story in the database.
+export async function generateStaticParams() {
+  const stories = await getStories();
+  if (!stories.length) return [{ slug: "saturday-at-the-laptop" }];
   return stories.map((story) => ({ slug: story.slug }));
 }
 
@@ -19,7 +21,7 @@ export async function generateMetadata({
   params,
 }: StoryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const story = getStory(slug);
+  const story = await getStory(slug);
 
   if (!story) {
     return { title: "Story | YONA Foundation" };
@@ -33,7 +35,8 @@ export async function generateMetadata({
 
 export default async function StoryPage({ params }: StoryPageProps) {
   const { slug } = await params;
-  const story = getStory(slug);
+  const stories = await getStories();
+  const story = stories.find((item) => item.slug === slug);
 
   if (!story) {
     notFound();
