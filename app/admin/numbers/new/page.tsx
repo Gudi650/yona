@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { addNumber } from "@/app/admin/numbers/actions";
 
 export const metadata: Metadata = {
   title: "Add number | Admin | YONA Foundation",
@@ -14,8 +15,16 @@ const sectionTitle =
 const line =
   "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
-// Add screen only. Save does not store a new number yet.
-export default function AdminNewNumberPage() {
+type AdminNewNumberPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+// Add screen. Save stores a new number in the database.
+export default async function AdminNewNumberPage({
+  searchParams,
+}: AdminNewNumberPageProps) {
+  const { error } = await searchParams;
+
   return (
     <main>
       <section className="bg-soft">
@@ -46,17 +55,30 @@ export default function AdminNewNumberPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-2xl px-6 py-16">
-          <form className="rise">
+          <form action={addNumber} className="rise">
             <label className="block text-sm text-secondary">
               Number
-              <input type="text" placeholder="1,240" className={line} />
+              <input
+                type="text"
+                name="number"
+                placeholder="1,240"
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Label
-              <input type="text" placeholder="youth trained" className={line} />
+              <input
+                type="text"
+                name="label"
+                placeholder="youth trained"
+                className={line}
+              />
             </label>
+            {error === "missing" ? (
+              <p className="mt-6 text-sm text-heading">Please fill in every field.</p>
+            ) : null}
             <button
-              type="button"
+              type="submit"
               className="mt-8 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
             >
               Save

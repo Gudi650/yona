@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { stats } from "@/lib/site";
+import { getNumbers } from "@/lib/numbers";
 
 export const metadata: Metadata = {
   title: "Impact numbers | Admin | YONA Foundation",
@@ -13,8 +13,10 @@ export const instant = false;
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-// List of numbers the admin can open. Saving comes later.
-export default function AdminNumbersPage() {
+// List of numbers the admin can open, add, or remove.
+export default async function AdminNumbersPage() {
+  const stats = await getNumbers();
+
   return (
     <main>
       <section className="bg-soft">

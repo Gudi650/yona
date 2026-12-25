@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StatNumbers } from "@/components/StatNumbers";
 import { gallery, reports } from "@/lib/site";
+import { getNumbers } from "@/lib/numbers";
 import { getStories } from "@/lib/stories";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ const sectionTitle =
 
 export default async function ImpactPage() {
   const stories = await getStories();
+  const stats = await getNumbers();
 
   return (
     <main>
@@ -32,7 +34,10 @@ export default async function ImpactPage() {
           <p className="mt-5 max-w-md text-lg leading-8 text-secondary">
             Young people trained, places reached, and the work still underway.
           </p>
-          <StatNumbers className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4" />
+          <StatNumbers
+            className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4"
+            stats={stats}
+          />
         </div>
       </section>
 

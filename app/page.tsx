@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { waysToHelp } from "@/lib/site";
 import { focusAreasFrom, getPrograms } from "@/lib/programs";
+import { getNumbers, type Stat } from "@/lib/numbers";
 import { Button } from "@/components/Button";
 import { StatNumbers } from "@/components/StatNumbers";
 
@@ -10,13 +11,14 @@ const sectionTitle =
 
 export default async function HomePage() {
   const programs = await getPrograms();
+  const stats = await getNumbers();
 
   return (
     <main>
       <Hero />
       <WhoWeAre />
       <WhatWeDo programs={programs} />
-      <Impact />
+      <Impact stats={stats} />
       <GetInvolved />
     </main>
   );
@@ -209,12 +211,15 @@ function WhatWeDo({
   );
 }
 
-function Impact() {
+function Impact({ stats }: { stats: Stat[] }) {
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-6xl px-6 py-20">
         <h2 className={sectionTitle}>Our impact</h2>
-        <StatNumbers className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4" />
+        <StatNumbers
+          className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4"
+          stats={stats}
+        />
       </div>
     </section>
   );

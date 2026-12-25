@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getStat, stats } from "@/lib/site";
+import { removeNumber } from "@/app/admin/numbers/actions";
+import { getNumber, getNumbers } from "@/lib/numbers";
 
 type RemoveStatPageProps = {
   params: Promise<{ slug: string }>;
@@ -10,7 +11,9 @@ type RemoveStatPageProps = {
 // This page needs the number name from the URL before it can render.
 export const instant = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const stats = await getNumbers();
+  if (!stats.length) return [{ slug: "youth-trained" }];
   return stats.map((stat) => ({ slug: stat.slug }));
 }
 
@@ -18,7 +21,7 @@ export async function generateMetadata({
   params,
 }: RemoveStatPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const stat = getStat(slug);
+  const stat = await getNumber(slug);
 
   if (!stat) {
     return { title: "Remove number | Admin | YONA Foundation" };
@@ -33,12 +36,12 @@ export async function generateMetadata({
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-// Confirm screen only. Remove does not delete the number yet.
+// Confirm screen. Remove deletes the number from the database.
 export default async function RemoveStatPage({
   params,
 }: RemoveStatPageProps) {
   const { slug } = await params;
-  const stat = getStat(slug);
+  const stat = await getNumber(slug);
 
   if (!stat) {
     notFound();
@@ -74,12 +77,15 @@ export default async function RemoveStatPage({
 
       <section className="bg-white">
         <div className="rise mx-auto flex max-w-2xl flex-wrap items-center gap-5 px-6 py-16">
-          <button
-            type="button"
-            className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
-          >
-            Remove
-          </button>
+          <form action={removeNumber}>
+            <input type="hidden" name="slug" value={stat.slug} />
+            <button
+              type="submit"
+              className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
+            >
+              Remove
+            </button>
+          </form>
           <Link
             href="/admin/numbers"
             className="text-sm text-secondary hover:text-heading"
