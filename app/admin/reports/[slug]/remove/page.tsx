@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getReport, reports } from "@/lib/site";
+import { removeReport } from "@/app/admin/reports/actions";
+import { getReport, getReports } from "@/lib/reports";
 
 type RemoveReportPageProps = {
   params: Promise<{ slug: string }>;
@@ -10,7 +11,9 @@ type RemoveReportPageProps = {
 // This page needs the report name from the URL before it can render.
 export const instant = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const reports = await getReports();
+  if (!reports.length) return [{ slug: "annual-report" }];
   return reports.map((report) => ({ slug: report.slug }));
 }
 
@@ -18,7 +21,7 @@ export async function generateMetadata({
   params,
 }: RemoveReportPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const report = getReport(slug);
+  const report = await getReport(slug);
 
   if (!report) {
     return { title: "Remove report | Admin | YONA Foundation" };
@@ -33,12 +36,12 @@ export async function generateMetadata({
 const sectionTitle =
   "font-heading text-4xl font-medium tracking-tight text-heading";
 
-// Confirm screen only. Remove does not delete the report yet.
+// Confirm screen. Remove deletes the report from the database.
 export default async function RemoveReportPage({
   params,
 }: RemoveReportPageProps) {
   const { slug } = await params;
-  const report = getReport(slug);
+  const report = await getReport(slug);
 
   if (!report) {
     notFound();
@@ -74,12 +77,15 @@ export default async function RemoveReportPage({
 
       <section className="bg-white">
         <div className="rise mx-auto flex max-w-2xl flex-wrap items-center gap-5 px-6 py-16">
-          <button
-            type="button"
-            className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
-          >
-            Remove
-          </button>
+          <form action={removeReport}>
+            <input type="hidden" name="slug" value={report.slug} />
+            <button
+              type="submit"
+              className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
+            >
+              Remove
+            </button>
+          </form>
           <Link
             href="/admin/reports"
             className="text-sm text-secondary hover:text-heading"

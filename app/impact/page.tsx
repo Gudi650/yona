@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { StatNumbers } from "@/components/StatNumbers";
-import { gallery, reports } from "@/lib/site";
+import { gallery } from "@/lib/site";
 import { getNumbers } from "@/lib/numbers";
+import { getReports } from "@/lib/reports";
 import { getStories } from "@/lib/stories";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ const sectionTitle =
 export default async function ImpactPage() {
   const stories = await getStories();
   const stats = await getNumbers();
+  const reports = await getReports();
 
   return (
     <main>
@@ -114,7 +116,7 @@ export default async function ImpactPage() {
           <ul className="mt-10">
             {reports.map((report, index) => (
               <li
-                key={report.name}
+                key={report.slug}
                 data-d={String(index)}
                 className="rise grid grid-cols-3 items-center border-t border-line py-5"
               >

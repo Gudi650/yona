@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { addReport } from "@/app/admin/reports/actions";
 
 export const metadata: Metadata = {
   title: "Add report | Admin | YONA Foundation",
@@ -14,8 +15,16 @@ const sectionTitle =
 const line =
   "mt-2 w-full border-b border-line bg-transparent py-2 text-heading outline-none placeholder:text-secondary/50 focus:border-primary";
 
-// Add screen only. Save does not store a new report yet.
-export default function AdminNewReportPage() {
+type AdminNewReportPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+// Add screen. Save stores a new report in the database.
+export default async function AdminNewReportPage({
+  searchParams,
+}: AdminNewReportPageProps) {
+  const { error } = await searchParams;
+
   return (
     <main>
       <section className="bg-soft">
@@ -46,14 +55,24 @@ export default function AdminNewReportPage() {
 
       <section className="bg-white">
         <div className="mx-auto max-w-2xl px-6 py-16">
-          <form className="rise">
+          <form action={addReport} className="rise">
             <label className="block text-sm text-secondary">
               Name
-              <input type="text" placeholder="Annual report" className={line} />
+              <input
+                type="text"
+                name="name"
+                placeholder="Annual report"
+                className={line}
+              />
             </label>
             <label className="mt-8 block text-sm text-secondary">
               Year
-              <input type="text" placeholder="2025" className={line} />
+              <input
+                type="text"
+                name="year"
+                placeholder="2025"
+                className={line}
+              />
             </label>
             <div className="mt-8" data-report="">
               <p className="text-sm text-secondary">File</p>
@@ -90,8 +109,11 @@ export default function AdminNewReportPage() {
                 </button>
               </div>
             </div>
+            {error === "missing" ? (
+              <p className="mt-6 text-sm text-heading">Please fill in every field.</p>
+            ) : null}
             <button
-              type="button"
+              type="submit"
               className="mt-8 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-heading"
             >
               Save
